@@ -3,29 +3,32 @@
     <a
       v-for="item in items"
       :key="item.slug"
-      :href="withBase(`/tags/${item.slug}/`)"
+      :href="link(`/tags/${item.slug}/`)"
       class="taxonomy-card"
     >
       <!-- safe: icon content is hardcoded in icons.ts, not user input -->
       <svg v-if="icons[item.slug]" class="taxonomy-icon" viewBox="0 0 20 20" aria-hidden="true" v-html="icons[item.slug]" />
-      <span class="taxonomy-label">{{ item.label }}</span>
-      <span class="taxonomy-count">{{ missionCount(item.slug) }} mission{{ missionCount(item.slug) === 1 ? '' : 's' }}</span>
+      <span class="taxonomy-label">{{ t(item.label) }}</span>
+      <span class="taxonomy-count">{{ missionLabel(missionCount(item.slug)) }}</span>
     </a>
   </div>
 </template>
 
 <script setup lang="ts">
-import { withBase } from "vitepress";
+import { computed } from "vue";
+import { useLocale } from "../../theme/useLocale";
 import { missions } from "virtual:missions-data";
 import tagData from "../../data/tags.json";
 import { tagIcons as icons } from "../../data/icons";
 
-const items = tagData.filter(t =>
-  missions.some(m => (m.tags ?? []).includes(t.slug))
-);
+const { locale, t, link, missionLabel } = useLocale();
+const localeMissions = computed(() => missions.filter(m => m.locale === locale.value));
+const items = computed(() => tagData.filter(tag =>
+  localeMissions.value.some(m => (m.tags ?? []).includes(tag.slug))
+));
 
 function missionCount(slug: string): number {
-  return missions.filter(m => (m.tags ?? []).includes(slug)).length;
+  return localeMissions.value.filter(m => (m.tags ?? []).includes(slug)).length;
 }
 </script>
 

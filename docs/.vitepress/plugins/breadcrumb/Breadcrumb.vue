@@ -1,5 +1,5 @@
 <template>
-  <nav class="breadcrumb" aria-label="Breadcrumb">
+  <nav class="breadcrumb" :aria-label="t('Breadcrumb')">
     <ol>
       <li v-for="(crumb, i) in crumbs" :key="i">
         <span v-if="i > 0" class="breadcrumb-sep" aria-hidden="true">/</span>
@@ -11,7 +11,10 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from "vitepress";
+import { computed } from "vue";
+import { useLocale } from "../../theme/useLocale";
+
+const { t, link } = useLocale();
 
 const props = defineProps<{
   section: "products" | "tags" | "industries";
@@ -23,19 +26,19 @@ const SECTION_MAP: Record<string, string> = {
   tags: "Tags",
   industries: "Industries",
 };
-const sectionLabel = SECTION_MAP[props.section] ?? props.section;
-const sectionHref = withBase(`/${props.section}/`);
+const sectionLabel = computed(() => t(SECTION_MAP[props.section] ?? props.section));
+const sectionHref = computed(() => link(`/${props.section}/`));
 
-const crumbs = props.label
+const crumbs = computed(() => props.label
   ? [
-      { label: "Home", href: withBase("/") },
-      { label: sectionLabel, href: sectionHref },
+      { label: t("Home"), href: link("/") },
+      { label: sectionLabel.value, href: sectionHref.value },
       { label: props.label },
     ]
   : [
-      { label: "Home", href: withBase("/") },
-      { label: sectionLabel },
-    ];
+      { label: t("Home"), href: link("/") },
+      { label: sectionLabel.value },
+    ]);
 </script>
 
 <style scoped>

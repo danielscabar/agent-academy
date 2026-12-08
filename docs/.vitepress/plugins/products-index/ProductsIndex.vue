@@ -3,14 +3,14 @@
     <a
       v-for="item in items"
       :key="item.slug"
-      :href="withBase(`/products/${item.slug}/`)"
+      :href="link(`/products/${item.slug}/`)"
       class="taxonomy-card"
     >
       <img v-if="fileIcons[item.slug]" :src="withBase(fileIcons[item.slug])" :alt="item.label" class="taxonomy-icon taxonomy-icon--img" />
       <!-- safe: icon content is hardcoded in icons.ts, not user input -->
       <svg v-else-if="icons[item.slug]" class="taxonomy-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="icons[item.slug]" />
       <span class="taxonomy-label">{{ item.label }}</span>
-      <span class="taxonomy-count">{{ missionCount(item.slug) }} mission{{ missionCount(item.slug) === 1 ? '' : 's' }}</span>
+      <span class="taxonomy-count">{{ missionLabel(missionCount(item.slug)) }}</span>
     </a>
   </div>
 </template>
@@ -20,6 +20,11 @@ import { withBase } from "vitepress";
 import { missions } from "virtual:missions-data";
 import productData from "../../data/products.json";
 import { productIcons as icons } from "../../data/icons";
+import { computed } from "vue";
+import { useLocale } from "../../theme/useLocale";
+
+const { locale, link, missionLabel } = useLocale();
+const localeMissions = computed(() => missions.filter(m => m.locale === locale.value));
 
 // Products that have an official SVG file in /public/product-icons/
 const fileIcons: Record<string, string> = {
@@ -41,12 +46,12 @@ const fileIcons: Record<string, string> = {
   "word":                   "/product-icons/word.svg",
 };
 
-const items = productData.filter(p =>
-  missions.some(m => (m.products ?? []).includes(p.slug))
-);
+const items = computed(() => productData.filter(p =>
+  localeMissions.value.some(m => (m.products ?? []).includes(p.slug))
+));
 
 function missionCount(slug: string): number {
-  return missions.filter(m => (m.products ?? []).includes(slug)).length;
+  return localeMissions.value.filter(m => (m.products ?? []).includes(slug)).length;
 }
 </script>
 

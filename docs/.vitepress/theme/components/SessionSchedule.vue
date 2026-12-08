@@ -8,15 +8,15 @@
       >
         <span class="session-time">{{ session.time }}</span>
         <div class="session-body">
-          <div class="session-title">{{ session.title }}</div>
+          <div class="session-title">{{ t(session.title) }}</div>
           <div class="session-speaker">{{ session.speakers.map(s => s.name).join(', ') }}</div>
         </div>
         <span class="chevron" :class="{ open: openIndex === i }">&#8964;</span>
       </div>
 
       <div v-if="openIndex === i" class="detail-panel">
-        <div class="detail-session-title">{{ session.title }}</div>
-        <div class="detail-desc">{{ session.description }}</div>
+        <div class="detail-session-title">{{ t(session.title) }}</div>
+        <div class="detail-desc">{{ t(session.description) }}</div>
 
         <div class="speakers-list">
           <div v-for="(speaker, j) in session.speakers" :key="j" class="speaker-row">
@@ -35,8 +35,8 @@
   </a>
   <span v-else>{{ speaker.name }}</span>
 </div>
-              <div class="speaker-title-text">{{ speaker.title }}</div>
-              <div class="speaker-bio">{{ speaker.bio }}</div>
+              <div class="speaker-title-text">{{ t(speaker.title) }}</div>
+              <div class="speaker-bio">{{ t(speaker.bio) }}</div>
             </div>
           </div>
         </div>
@@ -47,6 +47,9 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useLocale } from '../useLocale'
+
+const { t } = useLocale()
 import donaPhoto from '../../../events/live/assets/dona.jpeg'
 import derahPhoto from '../../../events/live/assets/derah.jpeg'
 import shilpiPhoto from '../../../events/live/assets/shilpi.jpeg'

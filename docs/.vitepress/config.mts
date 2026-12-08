@@ -7,6 +7,8 @@ import { previewBannerPlugin } from "./plugins/preview-banner";
 import { downloadFilesPlugin } from "./plugins/download-files";
 import { recruitExperienceSwitcherEnabled } from "./featureFlags";
 import { coursePathGroups } from "./theme/coursePaths";
+import { portugueseTheme, searchTranslations } from "./localeConfig";
+import { localizationPlugin } from "./plugins/localization";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(__dirname, "..");
@@ -32,7 +34,7 @@ const operativeNextGenHome =
     (coursePath) => coursePath.root === "/operative-nextgen/"
   )?.home ?? "/operative-nextgen/";
 
-export default defineConfig({
+const config = defineConfig({
   title: "Agent Academy",
   base: "/agent-academy/",
   cleanUrls: true,
@@ -47,6 +49,14 @@ export default defineConfig({
       : {}),
     "operative/index.md": "operative/standard/index.md",
     "operative/choose/index.md": "operative/index.md",
+    ...(recruitExperienceSwitcherEnabled
+      ? {
+          "pt-br/recruit/index.md": "pt-br/recruit/standard/index.md",
+          "pt-br/recruit/choose/index.md": "pt-br/recruit/index.md",
+        }
+      : {}),
+    "pt-br/operative/index.md": "pt-br/operative/standard/index.md",
+    "pt-br/operative/choose/index.md": "pt-br/operative/index.md",
   },
   head: [
     ["link", { rel: "icon", href: "/agent-academy/logo.png" }],
@@ -96,6 +106,7 @@ export default defineConfig({
     ],
     search: {
       provider: "local",
+      options: { locales: { "pt-br": { translations: searchTranslations } } },
     },
     sidebar: [
       { text: "Home", link: "/" },
@@ -430,9 +441,22 @@ export default defineConfig({
     config: (md) => {
       md.use(mermaidPlugin);
       md.use(previewBannerPlugin);
+      md.use(localizationPlugin);
     },
   },
   vite: {
     plugins: [missionsPlugin(docsDir), downloadFilesPlugin(docsDir)],
   },
 });
+
+config.locales = {
+  root: { label: "English", lang: "en" },
+  "pt-br": {
+    label: "Português do Brasil",
+    lang: "pt-BR",
+    description: "Formação gratuita para criar agentes com o Microsoft Copilot Studio.",
+    themeConfig: portugueseTheme(config.themeConfig ?? {}),
+  },
+};
+
+export default config;

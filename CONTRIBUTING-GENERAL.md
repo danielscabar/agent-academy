@@ -16,6 +16,62 @@ This resource covers:
 - Structuring documentation effectively
 - Accessibility best practices
 
+## Brazilian Portuguese localization
+
+English pages remain at their existing paths under `docs/`. Brazilian Portuguese
+pages mirror those paths under `docs/pt-br/` and are served at
+`/agent-academy/pt-br/`. Keep the original English pages available.
+
+Translate published pages, including their visible frontmatter, component labels,
+tables, and alternative text. Preview courses, hidden pages, `operative-v2`, and
+Markdown files distributed as lab assets are outside the translation inventory.
+Run `node scripts/localization-inventory.mjs` to list the expected page pairs.
+
+Use Brazilian Portuguese consistently: *agent* becomes *agente*, *tool* becomes
+*ferramenta*, *skill* becomes *habilidade*, *workflow* becomes *fluxo de trabalho*,
+*grounding* becomes *fundamentação*, and *badge* becomes *distintivo*. Preserve
+product and course names, official harness names, and the actual English UI labels
+quoted in click instructions, so learners can follow the existing screenshots.
+
+Keep executable code, formulas, configuration keys, asset filenames, schema names,
+and data-dependent literals unchanged. Translate natural-language prompts only
+when doing so does not break the lab's dependencies or expected results. Keep
+paste-ready text inline at its point of use.
+
+Reuse original images, videos, and downloads rather than duplicating or modifying
+them. Identify English resources in Portuguese. Keep `<download-files path="...">`
+pointing to the original source and use root-relative original paths for images.
+Use `/pt-br/` for translated page links, preserve explicit heading anchors, and add
+the original heading slug as an explicit anchor when translating a referenced
+heading. Links to untranslated preview content must identify it as English.
+
+Shared interface messages live in `docs/.vitepress/localization.ts` and
+`docs/.vitepress/eventMessages.ts`; use `useLocale()` in Vue components. Translate
+taxonomy display labels without changing their slugs. Keep dates and numbers
+locale-aware and filter mission lists by locale before counting or sorting.
+
+When updating an English page, update its Portuguese counterpart in the same
+change. Do not copy English prose into a Portuguese page as a silent fallback.
+Validate localization with `node --test scripts/localization.test.mjs`, then run
+`node scripts/validate-frontmatter.mjs`, `npm run lint:md`, and `npm run docs:build`.
+After building, run `node --test scripts/localization-built.test.mjs` to check
+the generated Portuguese pages' local links, anchors, and deployment prefixes.
+On Windows with PowerShell script execution disabled, use `npm.cmd` instead of
+`npm`.
+
+### Publishing a public fork with GitHub Pages
+
+Use an account permitted to create public forks; an Enterprise Managed User
+account cannot create the public fork used in this flow.
+
+1. Fork the repository as `agent-academy` and push the translated changes to the
+   fork's `main` branch. Keeping this name preserves the configured `/agent-academy/` base.
+2. Enable workflows in the fork's **Actions** tab.
+3. In **Settings > Pages > Build and deployment**, select **GitHub Actions** as the source.
+4. In **Actions**, run **Deploy VitePress site to Pages** from `main`.
+5. After deployment succeeds, open the site URL shown in **Settings > Pages**.
+   The Brazilian Portuguese version is under `pt-br/` relative to that URL.
+
 ## Markdown Linting
 
 We use markdownlint to ensure consistent formatting and quality across all our documentation. This helps maintain readability and professional standards throughout the repository.

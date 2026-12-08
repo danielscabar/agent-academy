@@ -3,25 +3,27 @@
     <div v-for="deck in featuredDecks" :key="deck.track" class="resource-card featured-resource">
       <div class="resource-body">
         <span class="resource-eyebrow">Microsoft Copilot harness</span>
-        <h3 class="resource-title">{{ deck.title }}</h3>
-        <p class="resource-desc">{{ deck.desc }}</p>
+        <h3 class="resource-title">{{ t(deck.title) }}</h3>
+        <p class="resource-desc">{{ t(deck.desc) }}</p>
         <slot :name="deck.track" />
-        <a :href="withBase(deck.link)" class="resource-link">{{ deck.linkText }} →</a>
+        <a :href="link(deck.link)" class="resource-link">{{ t(deck.linkText) }}{{ isPortuguese && deck.track === 'operative' ? ' (em inglês)' : '' }} →</a>
       </div>
     </div>
     <div v-for="r in resources" :key="r.title" class="resource-card">
       <div class="resource-icon" aria-hidden="true">{{ r.icon }}</div>
       <div class="resource-body">
-        <h3 class="resource-title">{{ r.title }}</h3>
-        <div class="resource-desc">{{ r.desc }}</div>
-        <a :href="r.link.startsWith('http') ? r.link : withBase(r.link)" :target="r.link.startsWith('http') ? '_blank' : undefined" rel="noopener noreferrer" class="resource-link">{{ r.linkText }} →</a>
+        <h3 class="resource-title">{{ t(r.title) }}</h3>
+        <div class="resource-desc">{{ t(r.desc) }}</div>
+        <a :href="r.link.startsWith('http') ? r.link : link(r.link)" :target="r.link.startsWith('http') ? '_blank' : undefined" rel="noopener noreferrer" class="resource-link">{{ t(r.linkText) }} →</a>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { withBase } from 'vitepress'
+import { useLocale } from '../useLocale'
+
+const { t, link, isPortuguese } = useLocale()
 
 const featuredDecks = [
   {

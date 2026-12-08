@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useLocale } from "../../theme/useLocale";
+import { withBase } from "vitepress";
+
+const { t } = useLocale();
+const base = withBase("/");
 defineProps<{
   href: string;
   label: string;
@@ -9,14 +14,14 @@ defineProps<{
 
 <template>
   <a
-    :href="href"
+    :href="href.startsWith('/') && !href.startsWith('//') && !href.startsWith(base) ? withBase(href) : href"
     class="action-button"
     :target="(external || href.startsWith('http')) ? '_blank' : undefined"
     :rel="(external || href.startsWith('http')) ? 'noopener noreferrer' : undefined"
   >
     <span v-if="icon" aria-hidden="true">{{ icon }}</span>
     {{ label }}
-    <span v-if="external || href.startsWith('http')" class="sr-only">(opens in a new tab)</span>
+    <span v-if="external || href.startsWith('http')" class="sr-only">{{ t("(opens in a new tab)") }}</span>
   </a>
 </template>
 

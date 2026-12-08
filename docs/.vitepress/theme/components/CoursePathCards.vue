@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { withBase } from "vitepress";
 import { coursePathGroups } from "../coursePaths";
+import { useLocale } from "../useLocale";
+
+const { t, link, isPortuguese } = useLocale();
 
 const props = defineProps<{ course: string }>();
 
@@ -14,22 +16,22 @@ const group = computed(() =>
   <div
     v-if="group"
     class="course-path-cards"
-    :aria-label="`${group.course} course paths`"
+    :aria-label="isPortuguese ? `Trilhas do curso ${group.course}` : `${group.course} course paths`"
     role="group"
   >
     <a
       v-for="path in group.paths"
       :key="path.root"
       class="course-path-card"
-      :href="withBase(path.home)"
+      :href="link(path.home)"
     >
-      <span v-if="path.tag" class="course-path-card__tag">{{ path.tag }}</span>
+      <span v-if="path.tag" class="course-path-card__tag">{{ t(path.tag) }}</span>
       <span class="course-path-card__name">{{ path.label }}</span>
-      <span class="course-path-card__description">{{ path.description }}</span>
+      <span class="course-path-card__description">{{ t(path.description) }}</span>
       <ul class="course-path-card__highlights">
-        <li v-for="highlight in path.highlights" :key="highlight">{{ highlight }}</li>
+        <li v-for="highlight in path.highlights" :key="highlight">{{ t(highlight) }}</li>
       </ul>
-      <span class="course-path-card__cta">Start this path →</span>
+      <span class="course-path-card__cta">{{ t("Start this path") }}{{ isPortuguese && path.root === '/operative-nextgen/' ? ' (em inglês)' : '' }} →</span>
     </a>
   </div>
 </template>

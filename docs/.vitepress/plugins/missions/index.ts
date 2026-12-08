@@ -3,6 +3,7 @@ import path from "node:path";
 import fs from "node:fs";
 import matter from "gray-matter";
 import { parseCredits, type CreditsRange } from "../credits/parseCredits";
+import type { SiteLocale } from "../../localization";
 
 const VIRTUAL_MODULE_ID = "virtual:missions-data";
 const RESOLVED_ID = "\0" + VIRTUAL_MODULE_ID;
@@ -20,6 +21,7 @@ const EXCLUDED_DIRS = new Set([
   "recent-changes",
   "tags",
   "products",
+  "pt-br",
 ]);
 
 const COURSE_BADGES: Record<string, string> = {
@@ -30,6 +32,7 @@ const COURSE_BADGES: Record<string, string> = {
 };
 
 interface MissionData {
+  locale: SiteLocale;
   title: string;
   section: string;
   url: string;
@@ -50,15 +53,16 @@ function extractH1(content: string): string {
   return match[1].replace(/\s*\{#[^}]+\}\s*$/, "").trim();
 }
 
-function loadMissions(docsDir: string): MissionData[] {
+export function loadMissions(docsDir: string, locale: SiteLocale = "en"): MissionData[] {
   const missions: MissionData[] = [];
-  const entries = fs.readdirSync(docsDir, { withFileTypes: true });
+  const contentDir = locale === "pt-BR" ? path.join(docsDir, "pt-br") : docsDir;
+  const entries = fs.readdirSync(contentDir, { withFileTypes: true });
 
   for (const entry of entries) {
     if (!entry.isDirectory() || EXCLUDED_DIRS.has(entry.name)) continue;
 
     const sectionName = entry.name;
-    const sectionDir = path.join(docsDir, sectionName);
+    const sectionDir = path.join(contentDir, sectionName);
     const subEntries = fs.readdirSync(sectionDir, { withFileTypes: true });
 
     for (const sub of subEntries) {
@@ -77,10 +81,9 @@ function loadMissions(docsDir: string): MissionData[] {
 
       let badge: string | null = null;
       if (frontmatter.badge) {
-        const badgeFsPath = path.resolve(
-          path.dirname(indexPath),
-          frontmatter.badge
-        );
+        const badgeFsPath = frontmatter.badge.startsWith("/")
+          ? path.resolve(docsDir, `.${frontmatter.badge}`)
+          : path.resolve(path.dirname(indexPath), frontmatter.badge);
         // Prevent path traversal outside docsDir
         if (
           !badgeFsPath.startsWith(docsDir + path.sep) &&
@@ -95,9 +98,10 @@ function loadMissions(docsDir: string): MissionData[] {
       }
 
       missions.push({
+        locale,
         title,
         section: sectionName,
-        url: `/${sectionName}/${sub.name}/`,
+        url: `${locale === "pt-BR" ? "/pt-br" : ""}/${sectionName}/${sub.name}/`,
         badge,
         difficulty: Math.min(
           Math.max(Number(frontmatter.difficulty) || 0, 0),
@@ -132,7 +136,7 @@ export function missionsPlugin(docsDir: string): Plugin {
     },
     load(id) {
       if (id !== RESOLVED_ID) return;
-      const missions = loadMissions(docsDir);
+      const missions = [...loadMissions(docsDir), ...loadMissions(docsDir, "pt-BR")];
       return `export const missions = ${JSON.stringify(missions)};`;
     },
     configureServer(server) {
@@ -151,7 +155,7 @@ export function missionsPlugin(docsDir: string): Plugin {
       const outDir = options.dir;
       if (!outDir) return;
 
-      const missions = loadMissions(docsDir);
+      const missions = [...loadMissions(docsDir), ...loadMissions(docsDir, "pt-BR")];
       const badgePaths = new Set<string>();
 
       for (const mission of missions) {

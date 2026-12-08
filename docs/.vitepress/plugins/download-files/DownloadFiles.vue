@@ -3,6 +3,9 @@ import { computed } from "vue";
 import { withBase } from "vitepress";
 import { bundles } from "virtual:download-bundles";
 import { allIcons } from "../../data/icons";
+import { useLocale } from "../../theme/useLocale";
+
+const { t } = useLocale();
 
 const props = defineProps<{
   path: string;
@@ -25,7 +28,7 @@ const downloadUrl = computed(() => withBase(`/${encodePath(bundle.value.url)}`))
 const githubFolderUrl = computed(() =>
   `https://github.com/microsoft/agent-academy/${bundle.value.isFile ? "blob" : "tree"}/main/docs/${encodePath(normalizedPath.value)}`
 );
-const buttonLabel = computed(() => props.label || `Download ${bundle.value.fileName}`);
+const buttonLabel = computed(() => props.label || `${t("Download")} ${bundle.value.fileName}`);
 </script>
 
 <template>
@@ -65,7 +68,7 @@ const buttonLabel = computed(() => props.label || `Download ${bundle.value.fileN
       <span>{{ buttonLabel }}</span>
     </a>
     <span class="download-alternatives">
-      <a :href="githubFolderUrl" target="_blank" rel="noopener noreferrer">View source files on GitHub</a>
+      <a :href="githubFolderUrl" target="_blank" rel="noopener noreferrer">{{ t("View source files on GitHub") }}</a>
     </span>
   </span>
 </template>

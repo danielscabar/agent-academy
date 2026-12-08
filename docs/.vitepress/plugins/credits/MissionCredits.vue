@@ -1,17 +1,16 @@
 <template>
   <div v-if="credits" class="mission-credits">
     <div class="mission-credits-head">
-      <span class="mission-credits-label">🪙 Mission Copilot Credits Estimation</span>
+      <span class="mission-credits-label">🪙 {{ t("Mission Copilot Credits Estimation") }}</span>
     </div>
     <p class="mission-credits-total">{{ creditsLabel }}</p>
     <p class="mission-credits-note">
       <template v-if="hasBreakdown">
-        Non-binding estimate. Your actual consumption depends on how much you
-        experiment, re-prompt, and test.
-        <a href="#copilot-credits-estimate">See how this was calculated</a>.
+        {{ t("Non-binding estimate. Your actual consumption depends on how much you experiment, re-prompt, and test.") }}
+        <a href="#copilot-credits-estimate">{{ t("See how this was calculated") }}</a>.
       </template>
       <template v-else>
-        Nothing in this mission consumes Copilot Credits.
+        {{ t("Nothing in this mission consumes Copilot Credits.") }}
       </template>
     </p>
   </div>
@@ -21,8 +20,10 @@
 import { computed } from "vue";
 import { useData } from "vitepress";
 import { parseCredits } from "./parseCredits";
+import { useLocale } from "../../theme/useLocale";
 
 const { frontmatter } = useData();
+const { locale, t } = useLocale();
 
 const credits = computed(() => parseCredits(frontmatter.value.credits));
 
@@ -31,11 +32,11 @@ const hasBreakdown = computed(() => (credits.value?.max ?? 0) > 0);
 const creditsLabel = computed(() => {
   const c = credits.value;
   if (!c) return "";
-  if (c.max === 0) return "None expected";
-  const fmt = (n: number) => n.toLocaleString("en-US");
+  if (c.max === 0) return t("None expected");
+  const fmt = (n: number) => n.toLocaleString(locale.value);
   return c.min === c.max
-    ? `~${fmt(c.max)} credits`
-    : `${fmt(c.min)} - ${fmt(c.max)} credits`;
+    ? `~${fmt(c.max)} ${t("credits")}`
+    : `${fmt(c.min)} - ${fmt(c.max)} ${t("credits")}`;
 });
 </script>
 

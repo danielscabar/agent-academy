@@ -1,5 +1,6 @@
 declare module "virtual:missions-data" {
   interface MissionData {
+    locale: "en" | "pt-BR";
     title: string;
     section: string;
     url: string;

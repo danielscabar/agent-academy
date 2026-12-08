@@ -1,21 +1,21 @@
 <template>
   <div v-if="hasAnything" class="mission-meta">
     <span v-if="codename" class="meta-item">
-      <span class="meta-label">🕵️ Codename</span>
+      <span class="meta-label">🕵️ {{ t("Codename") }}</span>
       <span class="meta-value">{{ codename }}</span>
     </span>
     <span v-if="difficulty" class="meta-item">
-      <span class="meta-label">⭐ Difficulty</span>
-      <span class="meta-stars" :aria-label="`${difficulty} out of 3`">
+      <span class="meta-label">⭐ {{ t("Difficulty") }}</span>
+      <span class="meta-stars" :aria-label="isPortuguese ? `${difficulty} de 3` : `${difficulty} out of 3`">
         <svg v-for="i in 3" :key="i" class="meta-star" :class="{ filled: i <= difficulty }" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>
         </svg>
       </span>
     </span>
     <span v-if="timeMinutes" class="meta-item">
-      <span class="meta-label">⏱️ Time</span>
+      <span class="meta-label">⏱️ {{ t("Time") }}</span>
       <span class="meta-time">
-        <svg class="time-pie" viewBox="0 0 16 16" role="img" :aria-label="`${timeMinutes} minutes`">
+        <svg class="time-pie" viewBox="0 0 16 16" role="img" :aria-label="`${timeMinutes} ${isPortuguese ? 'minutos' : 'minutes'}`">
           <circle cx="8" cy="8" r="6" class="pie-bg" />
           <circle cx="8" cy="8" r="6" class="pie-border" />
           <circle v-if="timeIcon.full" cx="8" cy="8" r="6" class="pie-fill" />
@@ -39,7 +39,7 @@
       </span>
     </span>
     <span v-if="products.length" class="meta-item meta-item--pills">
-      <span class="meta-label">🧩 Products</span>
+      <span class="meta-label">🧩 {{ t("Products") }}</span>
       <span class="meta-pills">
         <a v-for="p in products" :key="p.slug" :href="p.href" class="meta-pill meta-pill--product">{{ p.label }}</a>
       </span>
@@ -47,11 +47,11 @@
     <span v-if="tags.length" class="meta-item meta-item--pills">
       <span class="meta-label">🏷️ Tags</span>
       <span class="meta-pills">
-        <a v-for="t in tags" :key="t.slug" :href="t.href" class="meta-pill meta-pill--tag">{{ t.label }}</a>
+        <component :is="tag.href ? 'a' : 'span'" v-for="tag in tags" :key="tag.slug" :href="tag.href" class="meta-pill meta-pill--tag">{{ tag.label }}</component>
       </span>
     </span>
     <span v-if="industries.length" class="meta-item meta-item--pills">
-      <span class="meta-label">🏭 Industries</span>
+      <span class="meta-label">🏭 {{ t("Industries") }}</span>
       <span class="meta-pills">
         <a v-for="i in industries" :key="i.slug" :href="i.href" class="meta-pill meta-pill--industry">{{ i.label }}</a>
       </span>
@@ -61,7 +61,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useData, withBase } from "vitepress";
+import { useData } from "vitepress";
+import { useLocale } from "../../theme/useLocale";
 import productData from "../../data/products.json";
 import tagData from "../../data/tags.json";
 import industryData from "../../data/industries.json";
@@ -76,6 +77,7 @@ const HARNESS_LABELS: Record<string, string> = {
 };
 
 const { frontmatter } = useData();
+const { t, link, isPortuguese } = useLocale();
 
 const codename = computed(() => frontmatter.value.codename ?? null);
 
@@ -120,23 +122,23 @@ const products = computed(() =>
   (frontmatter.value.products ?? []).map((slug: string) => ({
     slug,
     label: PRODUCT_LABELS[slug] ?? slug,
-    href: withBase(`/products/${slug}/`),
+    href: link(`/products/${slug}/`),
   }))
 );
 
 const tags = computed(() =>
   (frontmatter.value.tags ?? []).map((slug: string) => ({
     slug,
-    label: TAG_LABELS[slug] ?? slug,
-    href: withBase(`/tags/${slug}/`),
+    label: t(TAG_LABELS[slug] ?? slug),
+    href: TAG_LABELS[slug] ? link(`/tags/${slug}/`) : undefined,
   }))
 );
 
 const industries = computed(() =>
   (frontmatter.value.industries ?? []).map((slug: string) => ({
     slug,
-    label: INDUSTRY_LABELS[slug] ?? slug,
-    href: withBase(`/industries/${slug}/`),
+    label: t(INDUSTRY_LABELS[slug] ?? slug),
+    href: link(`/industries/${slug}/`),
   }))
 );
 

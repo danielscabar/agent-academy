@@ -1,21 +1,17 @@
 <template>
   <div v-if="hasEstimate" class="course-credits">
     <div class="course-credits-head">
-      <span class="course-credits-label">🪙 Course Copilot Credits Estimation</span>
+      <span class="course-credits-label">🪙 {{ t("Course Copilot Credits Estimation") }}</span>
     </div>
     <p class="course-credits-total">
       {{ totalLabel }}
-      <span class="course-credits-sub">across {{ missionCount }} missions</span>
+      <span class="course-credits-sub">{{ isPortuguese ? `em ${missionCount} missões` : `across ${missionCount} missions` }}</span>
     </p>
     <div v-if="$slots.default" class="course-credits-note course-credits-intro">
       <slot />
     </div>
     <p class="course-credits-note">
-      The course total is the sum of the per-mission estimates shown on each
-      mission page. This is a non-binding estimate. We aim for a conservative
-      guess, but your actual Copilot Credits consumption depends on how much you
-      experiment, re-prompt, and test, and it may end up higher than the range
-      shown.
+      {{ t("The course total is the sum of the per-mission estimates shown on each mission page. This is a non-binding estimate. We aim for a conservative guess, but your actual Copilot Credits consumption depends on how much you experiment, re-prompt, and test, and it may end up higher than the range shown.") }}
     </p>
   </div>
 </template>
@@ -23,11 +19,14 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { missions } from "virtual:missions-data";
+import { useLocale } from "../../theme/useLocale";
+
+const { locale, isPortuguese, t } = useLocale();
 
 const props = defineProps<{ section: string }>();
 
 const sectionMissions = computed(() =>
-  missions.filter((m) => m.section === props.section && m.credits !== null)
+  missions.filter((m) => m.locale === locale.value && m.section === props.section && m.credits !== null)
 );
 
 const total = computed(() =>
@@ -41,9 +40,9 @@ const total = computed(() =>
 );
 
 const totalLabel = computed(() => {
-  const fmt = (n: number) => n.toLocaleString("en-US");
+  const fmt = (n: number) => n.toLocaleString(locale.value);
   const { min, max } = total.value;
-  return min === max ? `~${fmt(max)} credits` : `${fmt(min)} - ${fmt(max)} credits`;
+  return (min === max ? `~${fmt(max)}` : `${fmt(min)} - ${fmt(max)}`) + ` ${t("credits")}`;
 });
 
 const missionCount = computed(() => sectionMissions.value.length);

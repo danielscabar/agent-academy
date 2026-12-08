@@ -1,0 +1,185 @@
+export type SiteLocale = "en" | "pt-BR";
+
+export const untranslatedSections = new Set([
+  "commander-preview", "intelligence-officer", "operative-nextgen", "operative-v2",
+]);
+
+export function sourcePath(value: string): string {
+  return value.replace(/^\/?pt-br\//, "/");
+}
+
+export function localizedPath(value: string, locale: SiteLocale): string {
+  value = value.replace(/^((?:\/pt-br)?\/(?:tags|products|industries)\/[^/?#]+)\/(?=[?#]|$)/, "$1");
+  if (locale === "en" || !value.startsWith("/") || value.startsWith("//")) return value;
+  if (value.startsWith("/pt-br/")) return value;
+  const section = value.slice(1).split("/")[0];
+  if (untranslatedSections.has(section)) return value;
+  return `/pt-br${value}`;
+}
+
+export function languageTarget(relativePath: string, locale: SiteLocale): string {
+  const original = sourcePath(`/${relativePath}`);
+  const route = original.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+  if (locale === "en") return route;
+  return untranslatedSections.has(route.slice(1).split("/")[0]) ||
+    /\/(?:assets|images|source|test-data|skill)(?:\/|$)/.test(route)
+    ? "/pt-br/"
+    : localizedPath(route, locale);
+}
+
+export const portuguese: Record<string, string> = {
+  ...eventPortuguese,
+  "Home": "Início",
+  "Our Team": "Nossa equipe",
+  "Recent Changes": "Alterações recentes",
+  "Videos": "Vídeos",
+  "Courses": "Cursos",
+  "Labs": "Laboratórios",
+  "Events": "Eventos",
+  "Live Event": "Evento ao vivo",
+  "Hackathon": "Hackathon",
+  "Workshops": "Workshops",
+  "Agent Academy workshops": "workshops do Agent Academy",
+  "Commander (Coming Soon)": "Commander (em breve)",
+  "Course Setup": "Configuração do curso",
+  "Introduction to Agents": "Introdução aos agentes",
+  "Copilot Studio Fundamentals": "Fundamentos do Copilot Studio",
+  "Create A Declarative Agent For M365 Copilot": "Criar um agente declarativo para o M365 Copilot",
+  "Creating A Solution": "Criar uma solução",
+  "Using Prebuilt Agents": "Usar agentes pré-criados",
+  "Create Agent From Conversation": "Criar um agente a partir de uma conversa",
+  "Add New Topic With Trigger": "Adicionar um tópico com gatilho",
+  "Add Adaptive Cards": "Adicionar Adaptive Cards",
+  "Add An Agent Flow": "Adicionar um fluxo de agente",
+  "Add Event Triggers": "Adicionar gatilhos de evento",
+  "Publish Your Agents": "Publicar seus agentes",
+  "Understanding Licensing": "Entender o licenciamento",
+  "Course Completion Badge": "Distintivo de conclusão do curso",
+  "Build with the Microsoft Copilot Harness": "Criar com o Microsoft Copilot harness",
+  "Add a Tool": "Adicionar uma ferramenta",
+  "Add Skills": "Adicionar habilidades",
+  "Automate with Workflows": "Automatizar com fluxos de trabalho",
+  "Publish Your Agent": "Publicar seu agente",
+  "Get Started": "Primeiros passos",
+  "Agent Instructions": "Instruções do agente",
+  "Multi-Agent": "Múltiplos agentes",
+  "Automate Triggers": "Automatizar gatilhos",
+  "Model Selection": "Seleção de modelos",
+  "AI Safety": "Segurança de IA",
+  "Multimodal Prompts": "Prompts multimodais",
+  "Dataverse Grounding": "Fundamentação com o Dataverse",
+  "Document Generation": "Geração de documentos",
+  "MCP Integration": "Integração com MCP",
+  "Obtain User Feedback": "Obter feedback dos usuários",
+  "Get started with the Hiring Agent": "Começar a usar o Hiring Agent",
+  "Authoring Agent Instructions": "Escrever instruções para o agente",
+  "Make your agent multi-agent ready": "Preparar seu agente para múltiplos agentes",
+  "Automate your agent with Triggers": "Automatizar seu agente com gatilhos",
+  "Understanding Agent Models": "Entender os modelos de agente",
+  "Content Moderation and AI Safety": "Moderação de conteúdo e segurança de IA",
+  "Extracting Resume Contents": "Extrair o conteúdo de currículos",
+  "Prompts - Dataverse Grounding": "Prompts: fundamentação com o Dataverse",
+  "Generating an Interview Prep Document": "Gerar um documento de preparação para entrevistas",
+  "Integrate with MCP Servers": "Integrar com servidores MCP",
+  "Obtain User Feedback with Adaptive Cards": "Obter feedback com Adaptive Cards",
+  "Establish the Hiring Hub": "Configurar o Hiring Hub",
+  "Instructions, Skills and Dataverse MCP": "Instruções, habilidades e MCP do Dataverse",
+  "Add a Connected Interview Agent": "Adicionar um agente de entrevistas conectado",
+  "Model, Response and Safety": "Modelo, resposta e segurança",
+  "Resume Intake, Matching and Applications": "Recebimento de currículos, correspondência e candidaturas",
+  "Generate Documents with a Python Skill": "Gerar documentos com uma habilidade em Python",
+  "Automate Resume Intake with a Workflow": "Automatizar o recebimento de currículos com um fluxo de trabalho",
+  "Add Agents to a Workflow": "Adicionar agentes a um fluxo de trabalho",
+  "Human Oversight and Alternative Flows": "Supervisão humana e fluxos alternativos",
+  "Schedule Interviews with Work IQ": "Agendar entrevistas com o Work IQ",
+  "Evaluate, Publish, and Monitor Your Agent": "Avaliar, publicar e monitorar seu agente",
+  "Marketing Agent with Skills": "Agente de marketing com habilidades",
+  "Microsoft Learn Docs MCP": "MCP da documentação do Microsoft Learn",
+  "RAG with Azure AI Search": "RAG com o Azure AI Search",
+  "Secure MCP with OAuth 2.0": "Proteger MCP com OAuth 2.0",
+  "YAML Specialist": "Especialista em YAML",
+  "Out of Office Vacation Handoff": "Transferência de atividades para as férias",
+  "The Compliance Packet": "O pacote de conformidade",
+  "Filters": "Filtros",
+  "Tags": "Tags",
+  "Product": "Produto",
+  "Products": "Produtos",
+  "Industry": "Setor",
+  "Industries": "Setores",
+  "No missions match the selected filters.": "Nenhuma missão corresponde aos filtros selecionados.",
+  "PREVIEW": "PRÉVIA",
+  "Pagination": "Paginação",
+  "First page": "Primeira página",
+  "Previous page": "Página anterior",
+  "Next page": "Próxima página",
+  "Last page": "Última página",
+  "Codename": "Codinome",
+  "Difficulty": "Dificuldade",
+  "Time": "Tempo",
+  "Breadcrumb": "Navegação estrutural",
+  "Download": "Baixar",
+  "View source files on GitHub": "Ver arquivos originais no GitHub (em inglês)",
+  "(opens in a new tab)": "(abre em uma nova aba)",
+  "Created:": "Criado em:",
+  "Last updated:": "Última atualização:",
+  "credits": "créditos",
+  "Course Copilot Credits Estimation": "Estimativa de Créditos do Copilot do curso",
+  "Mission Copilot Credits Estimation": "Estimativa de Créditos do Copilot da missão",
+  "None expected": "Nenhum consumo previsto",
+  "See how this was calculated": "Veja como o cálculo foi feito",
+  "Nothing in this mission consumes Copilot Credits.": "Nenhuma atividade desta missão consome Créditos do Copilot.",
+  "Non-binding estimate. Your actual consumption depends on how much you experiment, re-prompt, and test.": "Estimativa não vinculante. Seu consumo real depende de quantos experimentos, novas solicitações e testes você fizer.",
+  "The course total is the sum of the per-mission estimates shown on each mission page. This is a non-binding estimate. We aim for a conservative guess, but your actual Copilot Credits consumption depends on how much you experiment, re-prompt, and test, and it may end up higher than the range shown.": "O total do curso é a soma das estimativas de cada missão. Esta estimativa não é vinculante. Buscamos uma previsão conservadora, mas o consumo real de Créditos do Copilot depende de quantos experimentos, novas solicitações e testes você fizer e pode superar o intervalo apresentado.",
+  "Choose your experience": "Escolha sua experiência",
+  "Start this path": "Iniciar esta trilha",
+  "Topic-based": "Baseado em tópicos",
+  "Instruction-driven": "Orientado por instruções",
+  "Build conversation logic with topics, triggers, nodes, and agent flows": "Crie a lógica de conversa com tópicos, gatilhos, nós e fluxos de agente",
+  "Guide agent behavior with instructions, skills, tools, and workflows": "Oriente o comportamento do agente com instruções, habilidades, ferramentas e fluxos de trabalho",
+  "Build a multi-agent hiring system with the Standard Harness in Copilot Studio": "Crie um sistema de contratação com múltiplos agentes usando o standard harness no Copilot Studio",
+  "Build the hiring system with instructions, skills, tools, and workflows": "Crie o sistema de contratação com instruções, habilidades, ferramentas e fluxos de trabalho",
+  "13 missions": "13 missões",
+  "10 missions": "10 missões",
+  "12 missions": "12 missões",
+  "Topics, Adaptive Cards, and agent flows": "Tópicos, Adaptive Cards e fluxos de agente",
+  "Instructions, Skills, Tools, and Workflows": "Instruções, habilidades, ferramentas e fluxos de trabalho",
+  "Best for rule-based, predictable conversations": "Ideal para conversas previsíveis baseadas em regras",
+  "Best for reasoning-heavy, multi-step work": "Ideal para tarefas com raciocínio e várias etapas",
+  "Connected agents, prompts, and agent flows": "Agentes conectados, prompts e fluxos de agente",
+  "Best for structured hiring workflows with authored logic": "Ideal para fluxos de contratação estruturados com lógica definida",
+  "Dataverse MCP, connected agents, and Python skills": "MCP do Dataverse, agentes conectados e habilidades em Python",
+  "Best for reasoning-heavy, multi-step hiring workflows": "Ideal para fluxos de contratação com raciocínio e várias etapas",
+  "Adaptive Cards": "Adaptive Cards",
+  "Automation": "Automação",
+  "Compliance": "Conformidade",
+  "Course Completion": "Conclusão do curso",
+  "Custom Skills": "Habilidades personalizadas",
+  "Declarative Agents": "Agentes declarativos",
+  "Evaluation": "Avaliação",
+  "User Feedback": "Feedback dos usuários",
+  "Finance": "Finanças",
+  "Fundamentals": "Fundamentos",
+  "Grounding": "Fundamentação",
+  "Licensing": "Licenciamento",
+  "Multimodal": "Multimodal",
+  "Prebuilt Agents": "Agentes pré-criados",
+  "Prompting": "Criação de prompts",
+  "Publishing": "Publicação",
+  "Environment Setup": "Configuração do ambiente",
+  "Solutions": "Soluções",
+  "Topics & Dialogs": "Tópicos e diálogos",
+  "Triggers": "Gatilhos",
+  "Facilities": "Instalações",
+  "Financial Services": "Serviços financeiros",
+  "General": "Geral",
+  "HR": "Recursos humanos",
+  "IT": "TI",
+  "Retail": "Varejo",
+  "Security": "Segurança",
+};
+
+export function translate(text: string, locale: SiteLocale): string {
+  return locale === "pt-BR" ? portuguese[text] ?? text : text;
+}
+import { eventPortuguese } from "./eventMessages.ts";
+

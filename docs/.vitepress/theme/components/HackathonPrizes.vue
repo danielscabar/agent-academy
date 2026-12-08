@@ -1,10 +1,10 @@
 <template>
   <div class="prizes">
     <div class="participant-row">
-      <img :src="participantBadge" alt="Participant badge" class="participant-badge" />
+      <img :src="participantBadge" :alt="t('Participant badge')" class="participant-badge" />
       <div class="participant-text">
-        <div class="participant-title">All participants</div>
-        <div class="participant-desc">Every valid submission earns the official Agent Academy Hackathon participant badge — regardless of placement.</div>
+        <div class="participant-title">{{ t("All participants") }}</div>
+        <div class="participant-desc">{{ t("Every valid submission earns the official Agent Academy Hackathon participant badge — regardless of placement.") }}</div>
       </div>
     </div>
 
@@ -18,12 +18,12 @@
           <div v-for="place in places" :key="place.rank" class="place-row">
             <img
               :src="badgeImages[`${place.rank}Place${track.badge}`]"
-              :alt="`${place.label} - ${track.name}`"
+              :alt="`${t(place.label)} - ${track.name}`"
               class="badge-img"
             />
             <div class="place-info">
-              <div class="place-label">{{ place.label }}</div>
-              <div class="place-prize">{{ place.prize }}</div>
+              <div class="place-label">{{ t(place.label) }}</div>
+              <div class="place-prize">{{ t(place.prize) }}</div>
             </div>
           </div>
         </div>
@@ -33,6 +33,9 @@
 </template>
 
 <script setup>
+import { useLocale } from '../useLocale'
+
+const { t } = useLocale()
 import participantBadge from '../../../events/hackathon/assets/participant.png'
 import firstRecruit from '../../../events/hackathon/assets/1stPlaceRecruit.png'
 import secondRecruit from '../../../events/hackathon/assets/2ndPlaceRecruit.png'

@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { useData } from "vitepress";
+import { useLocale } from "../../theme/useLocale";
 
 const { frontmatter } = useData();
+const { locale, t } = useLocale();
 
 function formatDate(raw: string | undefined): string {
   if (!raw) return "";
   const d = new Date(raw);
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString(locale.value, {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -20,7 +23,7 @@ function formatDate(raw: string | undefined): string {
     class="page-dates"
   >
     <span v-if="frontmatter['created-date']">
-      📅 Created: {{ formatDate(frontmatter["created-date"]) }}
+      📅 {{ t("Created:") }} {{ formatDate(frontmatter["created-date"]) }}
     </span>
     <span
       v-if="
@@ -29,7 +32,7 @@ function formatDate(raw: string | undefined): string {
       class="separator"
     >·</span>
     <span v-if="frontmatter['last-edited-date']">
-      ✏️ Last updated: {{ formatDate(frontmatter["last-edited-date"]) }}
+      ✏️ {{ t("Last updated:") }} {{ formatDate(frontmatter["last-edited-date"]) }}
     </span>
   </div>
 </template>

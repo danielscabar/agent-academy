@@ -13,7 +13,9 @@ import matter from "gray-matter";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(__dirname, "../docs");
 
-const MISSION_DIRS = ["special-ops", "cowork-collective"];
+const MISSION_DIRS = ["special-ops", "cowork-collective"].flatMap(
+  (section) => [section, `pt-br/${section}`]
+);
 const REQUIRED_FIELDS = [
   "difficulty",
   "time",

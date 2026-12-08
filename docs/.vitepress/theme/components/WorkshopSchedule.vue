@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { groupWorkshops, workshops } from "./workshopSchedule";
+import { useLocale } from "../useLocale";
+
+const { locale, t } = useLocale();
 
 type ScheduleTab = "upcoming" | "past";
 const tabs: { id: ScheduleTab; label: string }[] = [
@@ -37,7 +40,7 @@ function navigateTabs(event: KeyboardEvent, index: number) {
 }
 
 function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale.value, {
     weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
 }
@@ -45,7 +48,7 @@ function formatDate(date: string) {
 
 <template>
   <div class="workshop-schedule">
-    <div class="schedule-tabs" role="tablist" aria-label="Workshop schedule">
+    <div class="schedule-tabs" role="tablist" :aria-label="t('Workshop schedule')">
       <button
         v-for="(tab, index) in tabs"
         :id="`workshop-tab-${tab.id}`"
@@ -58,7 +61,7 @@ function formatDate(date: string) {
         @click="activeTab = tab.id"
         @keydown="navigateTabs($event, index)"
       >
-        {{ tab.label }} <span class="event-count">{{ groups[tab.id].length }}</span>
+        {{ t(tab.label) }} <span class="event-count">{{ groups[tab.id].length }}</span>
       </button>
     </div>
     <div
@@ -73,13 +76,13 @@ function formatDate(date: string) {
     >
       <div v-if="groups[tab.id].length" class="schedule-table">
         <table role="table">
-          <caption class="sr-only">{{ tab.label }} Agent Academy workshops</caption>
+          <caption class="sr-only">{{ t(tab.label) }} {{ t("Agent Academy workshops") }}</caption>
           <thead>
             <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Event</th>
-              <th scope="col">Location</th>
-              <th scope="col">Facilitators</th>
+              <th scope="col">{{ t("Date") }}</th>
+              <th scope="col">{{ t("Event") }}</th>
+              <th scope="col">{{ t("Location") }}</th>
+              <th scope="col">{{ t("Facilitators") }}</th>
               <th scope="col">Status</th>
             </tr>
           </thead>
@@ -87,11 +90,11 @@ function formatDate(date: string) {
             <tr v-for="workshop in groups[tab.id]" :key="`${workshop.date}-${workshop.name}`">
               <td><time :datetime="workshop.date">{{ formatDate(workshop.date) }}</time></td>
               <td><a :href="workshop.url" target="_blank" rel="noopener noreferrer">{{ workshop.name }}</a></td>
-              <td class="workshop-detail" data-label="Location">{{ workshop.location }}</td>
-              <td class="workshop-detail" data-label="Facilitators">{{ workshop.facilitators }}</td>
+              <td class="workshop-detail" :data-label="t('Location')">{{ workshop.location }}</td>
+              <td class="workshop-detail" :data-label="t('Facilitators')">{{ workshop.facilitators }}</td>
               <td>
                 <span class="event-status" :class="{ 'sold-out': tab.id === 'upcoming' && workshop.soldOut }">
-                  {{ tab.id === "past" ? "Completed" : workshop.soldOut ? "Sold out" : "Upcoming" }}
+                  {{ t(tab.id === "past" ? "Completed" : workshop.soldOut ? "Sold out" : "Upcoming") }}
                 </span>
               </td>
             </tr>
@@ -99,7 +102,7 @@ function formatDate(date: string) {
         </table>
       </div>
       <p v-else class="empty-schedule">
-        {{ tab.id === "upcoming" ? "No upcoming workshops announced yet. Check back for new dates." : "No past workshops yet." }}
+        {{ t(tab.id === "upcoming" ? "No upcoming workshops announced yet. Check back for new dates." : "No past workshops yet.") }}
       </p>
     </div>
   </div>

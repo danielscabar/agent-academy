@@ -3,8 +3,11 @@ import { computed } from "vue";
 import { useRoute, withBase } from "vitepress";
 import { recruitExperienceSwitcherEnabled } from "../../featureFlags";
 import { findGroupForPath, isPathActive, type CoursePath } from "../coursePaths";
+import { sourcePath } from "../../localization";
+import { useLocale } from "../useLocale";
 
 const route = useRoute();
+const { t, link, isPortuguese } = useLocale();
 
 function normalizeRoutePath(path: string) {
   const [pathname] = path.split(/[?#]/);
@@ -18,7 +21,7 @@ function normalizeRoutePath(path: string) {
     : `${normalizedPathname}/`;
 }
 
-const relativePath = computed(() => normalizeRoutePath(route.path));
+const relativePath = computed(() => sourcePath(normalizeRoutePath(route.path)));
 
 const activeGroup = computed(() => findGroupForPath(relativePath.value));
 
@@ -31,7 +34,7 @@ function isActive(path: CoursePath) {
 }
 
 function selectPath(path: CoursePath) {
-  if (!isActive(path)) window.location.assign(withBase(path.home));
+  if (!isActive(path)) window.location.assign(link(path.home));
 }
 </script>
 
@@ -39,21 +42,21 @@ function selectPath(path: CoursePath) {
   <nav
     v-if="activeGroup && isCourseOverview && (activeGroup.course !== 'Recruit' || recruitExperienceSwitcherEnabled)"
     class="course-path-switcher"
-    :aria-label="`${activeGroup.course} course path`"
+    :aria-label="isPortuguese ? `Trilha do curso ${activeGroup.course}` : `${activeGroup.course} course path`"
   >
-    <p class="course-path-switcher__label">Choose your experience</p>
+    <p class="course-path-switcher__label">{{ t("Choose your experience") }}</p>
     <div class="course-path-switcher__options">
       <a
         v-for="path in activeGroup.paths"
         :key="path.root"
         class="course-path-switcher__option"
         :class="{ 'course-path-switcher__option--active': isActive(path) }"
-        :href="withBase(path.home)"
+        :href="link(path.home)"
         :aria-current="isActive(path) ? 'page' : undefined"
         @click.prevent="selectPath(path)"
       >
         <span class="course-path-switcher__name">{{ path.label }}</span>
-        <span class="course-path-switcher__description">{{ path.description }}</span>
+        <span class="course-path-switcher__description">{{ t(path.description) }}{{ isPortuguese && path.root === '/operative-nextgen/' ? ' (em inglês)' : '' }}</span>
       </a>
     </div>
   </nav>

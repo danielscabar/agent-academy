@@ -3,13 +3,13 @@
     <div v-if="filterable && (availableTags.length || availableProducts.length || availableIndustries.length)" class="missions-filters" :class="{ 'filters-open': filtersOpen }">
       <button class="filters-toggle" :aria-expanded="filtersOpen" aria-controls="missions-filters-body" @click="filtersOpen = !filtersOpen">
         <svg class="filters-toggle-icon" :class="{ expanded: filtersOpen }" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Filters
+        {{ t("Filters") }}
         <span v-if="activeFilterCount > 0 && !filtersOpen" class="filters-badge">{{ activeFilterCount }}</span>
       </button>
       <div id="missions-filters-body" class="filters-body" :class="{ 'filters-body--open': filtersOpen }">
         <div class="filters-body-inner">
           <div v-if="availableTags.length" class="filter-group">
-            <span class="filter-label">Tags</span>
+            <span class="filter-label">{{ t("Tags") }}</span>
             <div class="filter-pills">
               <button
                 v-for="t in availableTags"
@@ -18,11 +18,11 @@
                 :class="{ active: activeTag === t.slug }"
                 :aria-pressed="activeTag === t.slug"
                 @click="activeTag = activeTag === t.slug ? null : t.slug"
-              >{{ t.label }}</button>
+              >{{ translateLabel(t.label) }}</button>
             </div>
           </div>
           <div v-if="availableProducts.length" class="filter-group">
-            <span class="filter-label">Product</span>
+            <span class="filter-label">{{ t("Product") }}</span>
             <div class="filter-pills">
               <button
                 v-for="p in availableProducts"
@@ -35,7 +35,7 @@
             </div>
           </div>
           <div v-if="availableIndustries.length" class="filter-group">
-            <span class="filter-label">Industry</span>
+            <span class="filter-label">{{ t("Industry") }}</span>
             <div class="filter-pills">
               <button
                 v-for="i in availableIndustries"
@@ -44,13 +44,13 @@
                 :class="{ active: activeIndustry === i.slug }"
                 :aria-pressed="activeIndustry === i.slug"
                 @click="activeIndustry = activeIndustry === i.slug ? null : i.slug"
-              >{{ i.label }}</button>
+              >{{ t(i.label) }}</button>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <p v-if="filteredMissions.length === 0" class="missions-empty">No missions match the selected filters.</p>
+    <p v-if="filteredMissions.length === 0" class="missions-empty">{{ t("No missions match the selected filters.") }}</p>
     <div ref="gridRef" class="missions-grid">
       <a
         v-for="mission in pagedMissions"
@@ -64,7 +64,7 @@
         <span v-if="mission.difficulty" class="mission-difficulty-pill">
           {{ '⭐'.repeat(mission.difficulty) }}
         </span>
-        <span v-if="mission.preview" class="mission-preview-pill">PREVIEW</span>
+        <span v-if="mission.preview" class="mission-preview-pill">{{ t("PREVIEW") }}</span>
         <div v-if="mission.badge" class="mission-badge">
           <img :src="withBase(mission.badge)" :alt="mission.title" />
         </div>
@@ -73,17 +73,17 @@
         <span v-if="displayDate(mission)" class="mission-date">{{ displayDate(mission) }}</span>
       </a>
     </div>
-    <nav v-if="totalPages > 1" class="missions-pager" aria-label="Pagination">
+    <nav v-if="totalPages > 1" class="missions-pager" :aria-label="t('Pagination')">
       <button
         :disabled="page <= 1"
         class="pager-arrow"
-        aria-label="First page"
+        :aria-label="t('First page')"
         @click="page = 1"
       >«</button>
       <button
         :disabled="page <= 1"
         class="pager-arrow"
-        aria-label="Previous page"
+        :aria-label="t('Previous page')"
         @click="page--"
       >‹</button>
       <template v-for="item in visiblePages" :key="item.key">
@@ -98,13 +98,13 @@
       <button
         :disabled="page >= totalPages"
         class="pager-arrow"
-        aria-label="Next page"
+        :aria-label="t('Next page')"
         @click="page++"
       >›</button>
       <button
         :disabled="page >= totalPages"
         class="pager-arrow"
-        aria-label="Last page"
+        :aria-label="t('Last page')"
         @click="page = totalPages"
       >»</button>
     </nav>
@@ -118,6 +118,11 @@ import { missions } from "virtual:missions-data";
 import tagsData from "../../data/tags.json";
 import productsData from "../../data/products.json";
 import industriesData from "../../data/industries.json";
+import { useLocale } from "../../theme/useLocale";
+
+const { locale, isPortuguese, t } = useLocale();
+const translateLabel = t;
+const localeMissions = computed(() => missions.filter((m) => m.locale === locale.value));
 
 const props = withDefaults(
   defineProps<{
@@ -155,6 +160,15 @@ function timeAgo(timestamp: number): string {
   const diff = todayStart - new Date(then.getFullYear(), then.getMonth(), then.getDate()).getTime();
   const days = Math.round(diff / 86400000);
 
+  if (isPortuguese.value) {
+    const formatter = new Intl.RelativeTimeFormat("pt-BR", { numeric: "auto" });
+    if (days < 30) return formatter.format(-Math.max(days, 0), "day");
+    const months = Math.floor(days / 30);
+    return months < 12
+      ? formatter.format(-months, "month")
+      : formatter.format(-Math.floor(days / 365), "year");
+  }
+
   if (days <= 0) return "today";
   if (days === 1) return "yesterday";
   if (days < 30) return `${days} days ago`;
@@ -172,18 +186,18 @@ function sectionLabel(section: string): string {
 
 function displayDate(mission: { lastUpdated: number; createdAt: number }): string | null {
   if (props.sort === "first-added" && mission.createdAt) {
-    return "Added " + timeAgo(mission.createdAt);
+    return (isPortuguese.value ? "Adicionado " : "Added ") + timeAgo(mission.createdAt);
   }
   if (mission.lastUpdated) {
-    return "Updated " + timeAgo(mission.lastUpdated);
+    return (isPortuguese.value ? "Atualizado " : "Updated ") + timeAgo(mission.lastUpdated);
   }
   return null;
 }
 
 const sortedMissions = computed(() => {
   let filtered = props.section
-    ? missions.filter((m) => m.section === props.section)
-    : [...missions];
+    ? localeMissions.value.filter((m) => m.section === props.section)
+    : [...localeMissions.value];
 
   filtered.sort((a, b) => {
     let cmp = 0;
@@ -199,7 +213,7 @@ const sortedMissions = computed(() => {
         break;
       case "alphabetical":
       default:
-        cmp = a.title.localeCompare(b.title);
+        cmp = a.title.localeCompare(b.title, locale.value);
         break;
     }
     return props.order === "descending" ? -cmp : cmp;

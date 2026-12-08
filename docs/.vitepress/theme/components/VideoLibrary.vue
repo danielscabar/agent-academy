@@ -3,8 +3,8 @@
     <div class="controls">
       <div class="search-wrap">
         <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input v-model="query" type="text" placeholder="Search videos..." class="search-input" />
-        <button v-if="query" class="clear-btn" @click="query = ''" aria-label="Clear search">✕</button>
+        <input v-model="query" type="text" :placeholder="t('Search videos...')" :aria-label="t('Search videos...')" class="search-input" />
+        <button v-if="query" class="clear-btn" @click="query = ''" :aria-label="t('Clear search')">✕</button>
       </div>
       <div class="track-filters" v-if="props.track === 'all'">
         <button
@@ -13,7 +13,7 @@
           class="pill"
           :class="{ active: activeTrack === t.id }"
           @click="activeTrack = t.id"
-        >{{ t.label }}</button>
+        >{{ translateLabel(t.label) }}</button>
       </div>
     </div>
 
@@ -32,19 +32,19 @@
                 :src="`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`"
                 allowfullscreen
                 allow="autoplay; fullscreen"
-                title="Video player"
+                :title="t('Video player')"
               ></iframe>
             </div>
             <div class="player-meta">
               <span :class="['track-badge', `badge-${activeVideo.track}`]">{{ trackLabel[activeVideo.track] }}</span>
-              <h3 class="player-title">{{ activeVideo.title }}</h3>
-              <p class="player-desc">{{ activeVideo.desc }}</p>
+              <h3 class="player-title">{{ t(activeVideo.title) }}</h3>
+              <p class="player-desc">{{ t(activeVideo.desc) }}</p>
               <div class="player-actions">
                 <a :href="`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`" target="_blank" rel="noopener" class="yt-link">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                  Watch on YouTube
+                  {{ t("Watch on YouTube") }}
                 </a>
-                <button class="close-player" @click="activeVideo = null">✕ Close player</button>
+                <button class="close-player" @click="activeVideo = null">✕ {{ t("Close player") }}</button>
               </div>
             </div>
           </div>
@@ -59,7 +59,7 @@
             role="button"
             tabindex="0"
             :aria-pressed="activeVideo && activeVideo.youtubeId === v.youtubeId ? 'true' : 'false'"
-            :aria-label="`Play ${v.title}`"
+            :aria-label="`${t('Play')} ${t(v.title)}`"
             @click="selectVideo(v, track)"
             @keydown.enter.prevent="selectVideo(v, track)"
             @keydown.space.prevent="selectVideo(v, track)"
@@ -67,7 +67,7 @@
             <div class="thumb">
               <img
                 :src="`https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`"
-                :alt="v.title"
+                :alt="t(v.title)"
                 loading="lazy"
               />
               <div class="thumb-overlay">
@@ -77,8 +77,8 @@
             </div>
             <div class="card-body">
               <span :class="['track-badge', `badge-${v.track}`]" v-if="props.track === 'all'">{{ trackLabel[v.track] }}</span>
-              <div class="card-title">{{ v.title }}</div>
-              <div class="card-date" v-if="v.published">{{ v.published }}</div>
+              <div class="card-title">{{ t(v.title) }}</div>
+              <div class="card-date" v-if="v.published">{{ t(v.published) }}</div>
             </div>
           </div>
         </div>
@@ -86,13 +86,17 @@
     </template>
 
     <div v-if="totalVisible === 0" class="empty">
-      No videos match your search.
+      {{ t("No videos match your search.") }}
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
+import { useLocale } from '../useLocale'
+
+const { t } = useLocale()
+const translateLabel = t
 
 const props = defineProps({
   track: {
@@ -182,7 +186,7 @@ const filtered = computed(() => {
   const q = query.value.toLowerCase().trim()
   return videos.filter(v => {
     const trackMatch = activeTrack.value === 'all' || v.track === activeTrack.value
-    const queryMatch = !q || v.title.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q)
+    const queryMatch = !q || [v.title, v.desc, t(v.title), t(v.desc)].some(text => text.toLowerCase().includes(q))
     return trackMatch && queryMatch
   })
 })
