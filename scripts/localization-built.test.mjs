@@ -15,10 +15,17 @@ function htmlFiles(dir) {
   });
 }
 
-test("built Portuguese pages have valid local links, media, anchors and deployment prefixes", () => {
+test("Pages publishes only Portuguese content with valid links, anchors and media", () => {
   const portugueseDir = path.join(dist, "pt-br");
-  assert.ok(fs.existsSync(portugueseDir), "Build the bilingual site first");
-  const pages = htmlFiles(portugueseDir);
+  assert.ok(fs.existsSync(portugueseDir), "Build the Portuguese site first");
+  const pages = htmlFiles(dist);
+  const outsidePortuguese = pages.filter(page => !page.startsWith(portugueseDir + path.sep));
+  assert.deepEqual(outsidePortuguese.map(page => path.relative(dist, page)).sort(), ["404.html", "index.html"]);
+  const root = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  assert.match(root, /<meta\b(?=[^>]*http-equiv="refresh")(?=[^>]*content="0; url=\.\/pt-br\/")[^>]*>/);
+  assert.match(root, /<a\b[^>]*href="\/agent-academy\/pt-br\/"[^>]*>Acessar a Agent Academy<\/a>/);
+  const notFound = fs.readFileSync(path.join(dist, "404.html"), "utf8");
+  assert.match(notFound, /PÁGINA NÃO ENCONTRADA/);
   const rewrites = {
     ...(recruitExperienceSwitcherEnabled ? {
       "recruit/index.md": "recruit/standard/index.md",
@@ -41,6 +48,7 @@ test("built Portuguese pages have valid local links, media, anchors and deployme
   for (const page of pages) {
     const html = document(page);
     assert.match(html, /<html[^>]+lang="pt-BR"/, `Wrong HTML language: ${page}`);
+    assert.doesNotMatch(html, /\bclass="[^"]*\b(?:language-switcher|VPNavBarTranslations|VPNavScreenTranslations)\b/, `Language switcher: ${page}`);
     const pageUrl = new URL(base + path.relative(dist, page).replaceAll("\\", "/").replace(/index\.html$/, ""), "https://example.test");
     for (const element of html.matchAll(/<(?:img|source|video|audio)\b[^>]*>/g)) {
       for (const match of element[0].matchAll(/\b(?:src|poster)="([^"]*)"/g)) {
@@ -72,17 +80,6 @@ test("built Portuguese pages have valid local links, media, anchors and deployme
       if (!file) {
         issues.add(`${path.relative(dist, page)}: missing target: ${href}`);
         continue;
-      }
-      if (!relative.startsWith("pt-br/") && file.endsWith(".html")) {
-        const counterpart = path.join(dist, "pt-br", path.relative(dist, file));
-        const closing = html.indexOf("</a>", match.index);
-        const anchorMarkup = html.slice(match.index, closing + 4);
-        const label = anchorMarkup.replace(/<[^>]*>/g, "").trim();
-        const languageSwitch = /\bclass="[^"]*\blanguage-switcher\b/.test(anchorMarkup);
-        if (fs.existsSync(counterpart) && label !== "English" &&
-            !languageSwitch && !/\bem ingl[eê]s\b/i.test(label)) {
-          issues.add(`${path.relative(dist, page)}: untranslated navigation target: ${href}`);
-        }
       }
       if (file.endsWith(".html") && target.hash) {
         const anchor = decodeURIComponent(target.hash.slice(1));

@@ -78,7 +78,7 @@ Por exemplo, pesquisar “habilidades de engenharia de software” pode encontra
 
 ## ⚙️ Pré-requisitos {#prerequisites}
 
-- Conta de avaliação ou paga do Microsoft Copilot Studio com acesso ao **Microsoft Copilot harness**. Se não tiver uma conta, consulte as instruções de [configuração do curso (em inglês)](/recruit/00-course-setup/) para uma avaliação gratuita.
+- Conta de avaliação ou paga do Microsoft Copilot Studio com acesso ao **Microsoft Copilot harness**. Se não tiver uma conta, consulte as instruções de [configuração do curso](/pt-br/recruit/00-course-setup/) para uma avaliação gratuita.
 - Uma **assinatura do Azure** com permissão para criar recursos (Azure AI Search, Storage e Azure OpenAI / Microsoft Foundry).
 - Familiaridade com a criação básica de agentes do Copilot Studio e o gerenciamento básico de recursos do Azure.
 

@@ -9,11 +9,12 @@ import { createMarkdownRenderer } from "vitepress";
 import { parse as parseVue, babelParse } from "vue/compiler-sfc";
 import matter from "gray-matter";
 import { publishedPages, docsDir } from "./localization-inventory.mjs";
-import { languageTarget, localizedPath, translate, portuguese } from "../docs/.vitepress/localization.ts";
+import { localizedPath, translate, portuguese } from "../docs/.vitepress/localization.ts";
 
-test("locale links preserve excluded originals, rewritten routes and external URLs", () => {
+test("locale links preserve Portuguese routes and external references", () => {
   assert.equal(localizedPath("/recruit/standard/", "pt-BR"), "/pt-br/recruit/standard/");
-  assert.equal(localizedPath("/operative-nextgen/01-get-started/", "pt-BR"), "/operative-nextgen/01-get-started/");
+  const reference = "https://microsoft.github.io/agent-academy/operative-nextgen/";
+  assert.equal(localizedPath(reference, "pt-BR"), reference);
   assert.equal(localizedPath("https://learn.microsoft.com/", "pt-BR"), "https://learn.microsoft.com/");
   assert.equal(localizedPath("//example.com/", "pt-BR"), "//example.com/");
   assert.equal(localizedPath("/pt-br/recruit/", "pt-BR"), "/pt-br/recruit/");
@@ -21,11 +22,7 @@ test("locale links preserve excluded originals, rewritten routes and external UR
   assert.equal(localizedPath("/products/azure/", "en"), "/products/azure");
   assert.equal(localizedPath("/pt-br/industries/hr/#missions", "pt-BR"), "/pt-br/industries/hr#missions");
   assert.equal(localizedPath("/tags/", "pt-BR"), "/pt-br/tags/");
-  assert.equal(languageTarget("pt-br/operative/standard/index.md", "en"), "/operative/standard/");
-  assert.equal(languageTarget("recruit/standard/index.md", "pt-BR"), "/pt-br/recruit/standard/");
-  assert.equal(languageTarget("commander-preview/index.md", "pt-BR"), "/pt-br/");
-  assert.equal(languageTarget("cowork-collective/launch-control/assets/sample-files/project-sources/audience-research.md", "pt-BR"), "/pt-br/");
-  assert.equal(languageTarget("index.md", "pt-BR"), "/pt-br/");
+  assert.equal(localizedPath("/", "pt-BR"), "/pt-br/");
   assert.equal(translate("Home", "en"), "Home");
   assert.equal(translate("Home", "pt-BR"), "Início");
 });
@@ -102,7 +99,7 @@ test("every published page has a real Portuguese translation with compatible met
   assert.deepEqual(issues, []);
 });
 
-test("mission loading separates locales and retains original shared badges", async (t) => {
+test("published mission data includes only translations and retains the shared badges", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "academy-locales-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   for (const [prefix, title] of [["", "English mission"], ["pt-br/", "Missão em português"]]) {
@@ -112,7 +109,7 @@ test("mission loading separates locales and retains original shared badges", asy
   }
   const server = await createServer({ configFile: false, server: { middlewareMode: true } });
   t.after(() => server.close());
-  const { loadMissions } = await server.ssrLoadModule("/docs/.vitepress/plugins/missions/index.ts");
+  const { loadMissions, missionsPlugin } = await server.ssrLoadModule("/docs/.vitepress/plugins/missions/index.ts");
   const { localizationPlugin } = await server.ssrLoadModule("/docs/.vitepress/plugins/localization/index.ts");
   const md = await createMarkdownRenderer(docsDir, { config: (renderer) => renderer.use(localizationPlugin) });
   const note = "> [!NOTE]\n> Example\n";
@@ -131,4 +128,8 @@ test("mission loading separates locales and retains original shared badges", asy
   assert.equal(portuguese[0].url, "/pt-br/special-ops/example/");
   assert.equal(portuguese[0].badge, english[0].badge);
   assert.equal(portuguese[0].badge, "/special-ops/example/badge.png");
+  const plugin = missionsPlugin(root);
+  const dataModule = plugin.load(plugin.resolveId("virtual:missions-data"));
+  const { missions } = await import(`data:text/javascript,${encodeURIComponent(dataModule)}`);
+  assert.deepEqual(missions, portuguese);
 });

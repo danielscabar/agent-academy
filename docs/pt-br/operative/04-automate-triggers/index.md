@@ -40,7 +40,7 @@ Pense nisso como evoluir de agentes que _respondem a perguntas_ para agentes que
 Boas-vindas ao mundo em que a automação encontra a inteligência.
 
 > [!NOTE]
-> Se sua tela do Copilot Studio estiver diferente das capturas desta lição, desative **New Experience** (nova experiência) no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -54,7 +54,7 @@ Nesta missão, você aprenderá:
 
 ## 🤔 O que é um gatilho de evento? {#what-is-an-event-trigger}
 
-Anteriormente, em [Recruit (em inglês)](/recruit/10-add-event-triggers/), aprendemos sobre gatilhos de eventos. Vamos recapitular rapidamente, caso você não tenha visto.
+Anteriormente, em [Recruit](/pt-br/recruit/10-add-event-triggers/), aprendemos sobre gatilhos de eventos. Vamos recapitular rapidamente, caso você não tenha visto.
 
 **Gatilhos de eventos** permitem que um agente _aja por conta própria_ quando algo acontece em outro sistema — sem exigir mensagem do usuário. Quando o evento configurado é disparado — como "novo item do SharePoint", "novo email", "tarefa do Planner atribuída" ou até uma recorrência baseada em tempo — um conector envia uma carga de dados do gatilho ao agente. O agente segue suas instruções para decidir quais ações ou tópicos chamar.
 
@@ -95,7 +95,7 @@ Anteriormente, em [Recruit (em inglês)](/recruit/10-add-event-triggers/), apren
 
 ### Gatilhos de tópicos — como se diferenciam {#topic-triggers-how-they-differ}
 
-Você aprendeu sobre gatilhos de tópicos em [Recruit (em inglês)](/recruit/07-add-new-topic-with-trigger/), mas talvez ainda se pergunte como eles diferem dos gatilhos de _eventos_ e por que essa distinção importa para entender o que torna um agente autônomo.
+Você aprendeu sobre gatilhos de tópicos em [Recruit](/pt-br/recruit/07-add-new-topic-with-trigger/), mas talvez ainda se pergunte como eles diferem dos gatilhos de _eventos_ e por que essa distinção importa para entender o que torna um agente autônomo.
 
 Gatilhos de tópicos controlam _quando um tópico é executado_, geralmente em resposta a uma mensagem do usuário.
 
@@ -656,7 +656,7 @@ Vamos começar!
 
     ![Entrada ResumeNumber](/operative/04-automate-triggers/assets/3.2_09_ResumeNumberInput.png)
 
-1. Lembra de como em [Recruit (em inglês)](/recruit/08-add-adaptive-card/#create-a-new-topic-with-an-adaptive-card-for-user-to-submit-their-request) adicionamos um Adaptive Card em um tópico do agente? Desta vez, adicionaremos um Adaptive Card em um fluxo de agente. Agora adicionaremos outra ação ao fluxo para publicar um cartão em um canal do Teams.
+1. Lembra de como em [Recruit](/pt-br/recruit/08-add-adaptive-card/#create-a-new-topic-with-an-adaptive-card-for-user-to-submit-their-request) adicionamos um Adaptive Card em um tópico do agente? Desta vez, adicionaremos um Adaptive Card em um fluxo de agente. Agora adicionaremos outra ação ao fluxo para publicar um cartão em um canal do Teams.
 
     Selecione o **ícone +** abaixo do gatilho.
 
@@ -693,7 +693,7 @@ Vamos começar!
 
     ![Copiar e colar JSON](/operative/04-automate-triggers/assets/3.2_16_JSON.png)
 
-1. Assim como fizemos em [Recruit (em inglês)](/recruit/08-add-adaptive-card/#create-a-new-topic-with-an-adaptive-card-for-user-to-submit-their-request), substituiremos os valores existentes na carga JSON por valores reais ou conteúdo dinâmico.
+1. Assim como fizemos em [Recruit](/pt-br/recruit/08-add-adaptive-card/#create-a-new-topic-with-an-adaptive-card-for-user-to-submit-their-request), substituiremos os valores existentes na carga JSON por valores reais ou conteúdo dinâmico.
 
     Primeiro, vamos atualizar a URL da propriedade `url` dentro de `selectAction`. Ela será substituída pela URL da exibição de sistema de Resumes no aplicativo baseado em modelo **Hiring Hub**. Isso permitirá ao recrutador selecionar a ação e ser direcionado à exibição de sistema de Resumes no aplicativo.
 

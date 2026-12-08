@@ -15,7 +15,7 @@ Sua missão avançada — se você decidir aceitá-la — é dominar a criação
 Este treinamento intensivo vai além da criação básica de agentes e apresenta o sofisticado mundo da **orquestração multiagente**: da automação de contratações à segurança de IA, você aprenderá a criar, coordenar e implantar ecossistemas de agentes inteligentes usando cenários empresariais reais.
 
 > [!IMPORTANT]
-> Estas lições usam o **Standard Harness** no Copilot Studio. Se sua tela estiver diferente, desative **New Experience** (nova experiência) no canto superior direito para acompanhar. Para a nova experiência, escolha a [trilha Microsoft Copilot harness (em inglês)](/operative-nextgen/).
+> As capturas de tela deste curso mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🎯 Objetivo da missão {#mission-objective}
 
@@ -31,14 +31,14 @@ Ao concluir o programa Agent Academy Operative, você será capaz de:
 
 Antes de iniciar esta missão, você precisará de:
 
-- Ter concluído o treinamento **[Agent Academy Recruit (em inglês)](https://microsoft.github.io/agent-academy/recruit/)**
+- Ter concluído o treinamento **[Agent Academy Recruit](/pt-br/recruit/)**
 - Um ambiente Microsoft Power Platform com licença ou avaliação do **Copilot Studio**
 - Acesso ao **Microsoft Dataverse**
 - Permissões administrativas para criar soluções e agentes
 - Acesso ao [Frontier Program (em inglês)](https://adoption.microsoft.com/files/copilot/Frontier_Getting-started-guide.pdf)
 
 > [!NOTE]
-> **Precisa configurar um ambiente?** O curso Operative **não** inclui uma configuração própria de ambiente — se precisar criar um locatário de avaliação do Microsoft 365, obter uma avaliação do Copilot Studio ou configurar um ambiente de desenvolvedor do Power Apps, siga as **etapas 1–4** da [Configuração do curso Recruit (em inglês)](https://microsoft.github.io/agent-academy/recruit/00-course-setup/). Você **não** precisa concluir a etapa 5 (criação do site do SharePoint) para o curso Operative.
+> **Precisa configurar um ambiente?** O curso Operative **não** inclui uma configuração própria de ambiente — se precisar criar um locatário de avaliação do Microsoft 365, obter uma avaliação do Copilot Studio ou configurar um ambiente de desenvolvedor do Power Apps, siga as **etapas 1–4** da [Configuração do curso Recruit](/pt-br/recruit/00-course-setup/). Você **não** precisa concluir a etapa 5 (criação do site do SharePoint) para o curso Operative.
 >
 > Se você já tem um locatário empresarial do Microsoft 365 com acesso ao Power Platform e ao Copilot Studio, está tudo pronto.
 
@@ -69,10 +69,11 @@ Esta academia está estruturada como uma série progressiva de operações de ca
 | `09` | 🧠 [Gere um documento de preparação para entrevistas](/pt-br/operative/09-document-generation/) | Implemente a geração de documentos em prompts de IA |
 | `10` | 📄 [Integre com servidores MCP](/pt-br/operative/10-mcp/) | Integre com servidores MCP prontos para uso |
 | `11` | 📊 [Obtenha feedback dos usuários com Adaptive Cards](/pt-br/operative/11-obtain-user-feedback/) | Colete e processe o feedback dos usuários para melhoria contínua |
-| `12` | 🏅 [Selos de conclusão do curso](/pt-br/operative/course-completion-badges-operative/) | Solicite seu selo Operative e celebre sua conquista |
+| `12` | 🏅 [Distintivo de conclusão do curso](/pt-br/operative/course-completion-badges-operative/) | Solicite seu distintivo Operative |
 
 > [!NOTE]
-> ✅ A conclusão deste currículo concede a você o selo **Operative**.  
+> ✅ Ao concluir o curso, você pode solicitar o distintivo **Operative**.
+>
 > 🔓 **Commander** será desbloqueado em fases futuras.
 
 <analytics-tag section="operative" />

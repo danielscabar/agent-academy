@@ -136,7 +136,7 @@ export function missionsPlugin(docsDir: string): Plugin {
     },
     load(id) {
       if (id !== RESOLVED_ID) return;
-      const missions = [...loadMissions(docsDir), ...loadMissions(docsDir, "pt-BR")];
+      const missions = loadMissions(docsDir, "pt-BR");
       return `export const missions = ${JSON.stringify(missions)};`;
     },
     configureServer(server) {
@@ -155,7 +155,7 @@ export function missionsPlugin(docsDir: string): Plugin {
       const outDir = options.dir;
       if (!outDir) return;
 
-      const missions = [...loadMissions(docsDir), ...loadMissions(docsDir, "pt-BR")];
+      const missions = loadMissions(docsDir, "pt-BR");
       const badgePaths = new Set<string>();
 
       for (const mission of missions) {

@@ -32,15 +32,11 @@ const isCourseOverview = computed(() =>
 function isActive(path: CoursePath) {
   return activeGroup.value ? isPathActive(activeGroup.value, path, relativePath.value) : false;
 }
-
-function selectPath(path: CoursePath) {
-  if (!isActive(path)) window.location.assign(link(path.home));
-}
 </script>
 
 <template>
   <nav
-    v-if="activeGroup && isCourseOverview && (activeGroup.course !== 'Recruit' || recruitExperienceSwitcherEnabled)"
+    v-if="activeGroup && isCourseOverview && recruitExperienceSwitcherEnabled"
     class="course-path-switcher"
     :aria-label="isPortuguese ? `Trilha do curso ${activeGroup.course}` : `${activeGroup.course} course path`"
   >
@@ -53,10 +49,9 @@ function selectPath(path: CoursePath) {
         :class="{ 'course-path-switcher__option--active': isActive(path) }"
         :href="link(path.home)"
         :aria-current="isActive(path) ? 'page' : undefined"
-        @click.prevent="selectPath(path)"
       >
-        <span class="course-path-switcher__name">{{ path.label }}</span>
-        <span class="course-path-switcher__description">{{ t(path.description) }}{{ isPortuguese && path.root === '/operative-nextgen/' ? ' (em inglês)' : '' }}</span>
+        <span class="course-path-switcher__name">{{ t(path.label) }}</span>
+        <span class="course-path-switcher__description">{{ t(path.description) }}</span>
       </a>
     </div>
   </nav>
@@ -116,6 +111,11 @@ function selectPath(path: CoursePath) {
 .course-path-switcher__option:hover {
   border-color: var(--vp-c-brand-2);
   color: var(--vp-c-text-1);
+}
+
+.course-path-switcher__option:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 

@@ -18,9 +18,11 @@ This resource covers:
 
 ## Brazilian Portuguese localization
 
-English pages remain at their existing paths under `docs/`. Brazilian Portuguese
-pages mirror those paths under `docs/pt-br/` and are served at
-`/agent-academy/pt-br/`. Keep the original English pages available.
+This fork's GitHub Pages site publishes only the Brazilian Portuguese pages
+under `docs/pt-br/`. The site root redirects to `/agent-academy/pt-br/` without
+changing existing Portuguese URLs. English sources remain under `docs/` as
+references and to supply shared lab assets, but don't become pages in the fork.
+The upstream site is maintained separately.
 
 Translate published pages, including their visible frontmatter, component labels,
 tables, and alternative text. Preview courses, hidden pages, `operative-v2`, and
@@ -43,7 +45,9 @@ them. Identify English resources in Portuguese. Keep `<download-files path="..."
 pointing to the original source and use root-relative original paths for images.
 Use `/pt-br/` for translated page links, preserve explicit heading anchors, and add
 the original heading slug as an explicit anchor when translating a referenced
-heading. Links to untranslated preview content must identify it as English.
+heading. Do not list untranslated previews in the fork's navigation. If a
+workshop or lab needs an untranslated reference, link to its official external
+source and identify it as English.
 
 Shared interface messages live in `docs/.vitepress/localization.ts` and
 `docs/.vitepress/eventMessages.ts`; use `useLocale()` in Vue components. Translate
@@ -55,7 +59,8 @@ change. Do not copy English prose into a Portuguese page as a silent fallback.
 Validate localization with `node --test scripts/localization.test.mjs`, then run
 `node scripts/validate-frontmatter.mjs`, `npm run lint:md`, and `npm run docs:build`.
 After building, run `node --test scripts/localization-built.test.mjs` to check
-the generated Portuguese pages' local links, anchors, and deployment prefixes.
+the Portuguese-only output, including the home redirect, local links, anchors,
+and media.
 On Windows with PowerShell script execution disabled, use `npm.cmd` instead of
 `npm`.
 
@@ -70,7 +75,7 @@ account cannot create the public fork used in this flow.
 3. In **Settings > Pages > Build and deployment**, select **GitHub Actions** as the source.
 4. In **Actions**, run **Deploy VitePress site to Pages** from `main`.
 5. After deployment succeeds, open the site URL shown in **Settings > Pages**.
-   The Brazilian Portuguese version is under `pt-br/` relative to that URL.
+   The site opens in Brazilian Portuguese without an English edition.
 
 ## Markdown Linting
 

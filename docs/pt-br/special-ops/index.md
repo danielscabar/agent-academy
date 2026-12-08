@@ -9,7 +9,7 @@ lastUpdated: false
 Special Ops são missões independentes e focadas, projetadas para aprimorar suas habilidades em uma área específica.
 
 > [!IMPORTANT]
-> As missões do Copilot Studio usam o **harness padrão** ou o **Microsoft Copilot harness**. Confira o rótulo **Harness** no topo de cada missão antes de começar. Missões que usam o harness padrão podem pedir que você desative **New Experience**; missões que usam o Microsoft Copilot harness podem pedir que você o ative.
+> As missões do Copilot Studio usam o **harness padrão** ou o **Microsoft Copilot harness**. Confira o rótulo **Harness** no topo de cada missão antes de começar. Se a interface não corresponder às capturas, confira o harness do seu agente e consulte a [comparação de harnesses](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/harnesses-overview).
 
 Se você deseja uma formação abrangente, de ponta a ponta, explore primeiro as seções de cursos. Os cursos são programas completos nos quais cada missão se baseia na anterior, ajudando você a desenvolver uma compreensão profunda e conectada ao longo do tempo.
 

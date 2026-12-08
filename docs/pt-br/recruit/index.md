@@ -17,12 +17,12 @@ Este treinamento prático é sua porta de entrada para o **mundo dos agentes**: 
 > [!NOTE] Conheça a plataforma; siga o caminho deste curso
 > O Copilot Studio oferece suporte a **aplicativos (versão prévia)**, **agentes** e **workflows e fluxos de agente**. Seus quatro harnesses de agente são **Microsoft Copilot**, **Copilot chat**, **Customer Conversation (versão prévia)** e **standard**. A [Missão 02](/pt-br/recruit/02-copilot-studio-fundamentals/) explica onde cada um se encaixa.
 >
-> O trabalho com agentes personalizados deste curso usa o **harness padrão (standard)**, com tópicos, Adaptive Cards e fluxos de agente. A Missão 03 também apresenta um agente declarativo para o Microsoft 365 Copilot. Você não precisa criar um aplicativo gerenciado, um agente com o harness Microsoft Copilot ou um Customer Assist Agent para conquistar o badge deste curso.
+> O trabalho com agentes personalizados deste curso usa o **harness padrão (standard)**, com tópicos, Adaptive Cards e fluxos de agente. A Missão 03 também apresenta um agente declarativo para o Microsoft 365 Copilot. Você não precisa criar um aplicativo gerenciado, um agente com o Microsoft Copilot harness ou um Customer Assist Agent para conquistar o distintivo deste curso.
 
 <!-- Separa avisos adjacentes para o Markdownlint. -->
 
 > [!IMPORTANT]
-> O Microsoft Copilot Studio está disponibilizando uma nova experiência de criação. As lições deste curso usam atualmente a **experiência clássica** mostrada nas capturas de tela e nas etapas. Se sua tela estiver diferente, desative **New Experience** no canto superior direito para acompanhar. Estão previstas lições atualizadas para a nova experiência, mas o material atual continua válido na experiência clássica.
+> As capturas de tela deste curso mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🎯 Objetivo da missão {#mission-objective}
 
@@ -39,7 +39,7 @@ Ao concluir a Agent Academy, você será capaz de:
 
 Para concluir todas as missões, você precisará de:
 
-- Um tenant de desenvolvedor do Microsoft 365 (com SharePoint habilitado)
+- Um locatário de desenvolvedor do Microsoft 365 (com SharePoint habilitado)
 - Acesso ao **Microsoft Copilot Studio** (avaliação ou licenciado)
 - Opcional: conhecimentos básicos de SharePoint, Power Platform ou Power Fx
 
@@ -64,10 +64,11 @@ Esta academia está dividida em lições progressivas — cada uma elaborada com
 | `10` | 🧭 [Adicione gatilhos de evento](/pt-br/recruit/10-add-event-triggers/) | Permita que seu agente atue de forma autônoma usando lógica baseada em eventos |
 | `11` | 📢 [Publique seu agente](/pt-br/recruit/11-publish-your-agent/) | Implante seu agente no Microsoft Teams e no Microsoft 365 Copilot |
 | `12` | 🪪 [Entenda o licenciamento](/pt-br/recruit/12-understanding-licensing/) | Saiba como funcionam o licenciamento e a cobrança do Copilot Studio |
-| `13` | 🚨 [Conquiste seu badge Recruit](/pt-br/recruit/course-completion-badges-recruit/) | Solicite seu badge e registre sua conquista! |
+| `13` | 🚨 [Solicite o distintivo Recruit](/pt-br/recruit/course-completion-badges-recruit/) | Registre a conclusão do curso |
 
 > [!NOTE]
-> ✅ Concluir este currículo garante o badge **Recruit**.  
+> ✅ Ao concluir o curso, você pode solicitar o distintivo **Recruit**.
+>
 > 🔓 **Operative** e **Commander** serão desbloqueados em fases futuras.
 
 <analytics-tag section="recruit" />

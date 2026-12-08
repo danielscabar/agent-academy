@@ -1,7 +1,7 @@
 # REGRAS OFICIAIS DO CONCURSO MICROSOFT AGENTS ACADEMY HACKATHON {#microsoft-agents-academy-hackathon-contest-official-rules}
 
 > [!NOTE]
-> Esta é uma tradução informativa, sem alteração dos termos. Em caso de divergência, prevalecem as [regras oficiais originais em inglês](/events/hackathon/OFFICIAL_RULES).
+> Esta é uma tradução informativa, sem alteração dos termos. Em caso de divergência, prevalecem as [regras oficiais originais em inglês](/pt-br/events/hackathon/OFFICIAL_RULES).
 
 ![Banner do Agent Academy Live](/events/hackathon/assets/AgentAcademyHackBanner.png)
 
@@ -46,9 +46,9 @@ Para enviar uma inscrição, conclua as seguintes etapas:
 
 Escolha uma das seguintes trilhas (cada uma, uma “Trilha”) para participar em [https://aka.ms/agentacademy/submit (em inglês)](https://aka.ms/agentacademy/submit) (“Site de Envio”):
 
-- **Recruit** – Para detalhes adicionais sobre esta Trilha, consulte [Recruit (em inglês)](/recruit/)
-- **Operative** – Para detalhes adicionais sobre esta Trilha, consulte [Operative (em inglês)](/operative/)
-- **Special Ops** – Para detalhes adicionais sobre esta Trilha, consulte [Special Ops (em inglês)](/special-ops/)
+- **Recruit** – Para detalhes adicionais sobre esta Trilha, consulte [Recruit](/pt-br/recruit/)
+- **Operative** – Para detalhes adicionais sobre esta Trilha, consulte [Operative](/pt-br/operative/)
+- **Special Ops** – Para detalhes adicionais sobre esta Trilha, consulte [Special Ops](/pt-br/special-ops/)
 - **Cowork Collective** – Para detalhes adicionais sobre esta Trilha, consulte [Cowork Collective](/pt-br/cowork-collective/)
 
 Envie seu agente e vídeo de demonstração por meio de issues do GitHub no Site de Envio.

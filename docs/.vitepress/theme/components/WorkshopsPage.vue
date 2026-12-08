@@ -6,7 +6,7 @@
         <h3 class="resource-title">{{ t(deck.title) }}</h3>
         <p class="resource-desc">{{ t(deck.desc) }}</p>
         <slot :name="deck.track" />
-        <a :href="link(deck.link)" class="resource-link">{{ t(deck.linkText) }}{{ isPortuguese && deck.track === 'operative' ? ' (em inglês)' : '' }} →</a>
+        <a :href="link(deck.link)" class="resource-link">{{ t(deck.linkText) }}{{ deck.track === 'operative' ? ' (em inglês)' : '' }} →</a>
       </div>
     </div>
     <div v-for="r in resources" :key="r.title" class="resource-card">
@@ -23,7 +23,7 @@
 <script setup>
 import { useLocale } from '../useLocale'
 
-const { t, link, isPortuguese } = useLocale()
+const { t, link } = useLocale()
 
 const featuredDecks = [
   {
@@ -37,7 +37,7 @@ const featuredDecks = [
     track: 'operative',
     title: 'NextGen Operative speaker deck',
     desc: 'A full-day advanced workshop for building a multi-agent hiring system with Dataverse MCP, Python skills, connected agents, workflows, and evaluations. Includes facilitator notes and lab walkthroughs.',
-    link: '/operative-nextgen/',
+    link: 'https://microsoft.github.io/agent-academy/operative-nextgen/',
     linkText: 'Explore the NextGen Operative curriculum'
   },
 ]
@@ -61,7 +61,7 @@ const resources = [
     icon: '📚',
     title: 'Agent Academy curriculum',
     desc: 'The full self-paced curriculum your participants will work through. Familiarize yourself with the content before delivering it live.',
-    link: 'https://aka.ms/agent-academy',
+    link: '/',
     linkText: 'View curriculum'
   },
   {

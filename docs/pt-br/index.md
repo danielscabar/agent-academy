@@ -12,7 +12,7 @@ Se você está começando do zero, as trilhas curriculares levam você de “nun
 
 Se você já conhece o básico e quer se aprofundar em algo específico, os laboratórios independentes permitem ir direto ao que importa, seja YAML, servidores MCP ou casos de uso do Copilot Cowork.
 
-Sem enrolação. Sem cenários inventados. Apenas ferramentas reais, padrões reais e agentes reais.
+<action-button href="/pt-br/recruit/" label="Começar pelo Recruit" icon="🚀" />
 
 ## O que você pode criar com o Copilot Studio {#what-you-can-build-with-copilot-studio}
 
@@ -26,9 +26,9 @@ O Copilot Studio oferece suporte a vários tipos de solução empresarial:
 
 Essas partes podem trabalhar juntas. Comece pela experiência do usuário e pelo processo de negócios; depois, escolha os recursos adequados.
 
-Para agentes, o Copilot Studio oferece quatro ambientes de execução (harnesses): **Microsoft Copilot**, **Copilot chat**, **Customer Conversation** e **standard**. Um harness é o ambiente de execução ao redor do modelo; ele molda as capacidades do agente e a forma como realiza o trabalho.
+O Copilot Studio oferece quatro ambientes de execução, chamados de harnesses: **Microsoft Copilot**, **Copilot chat**, **Customer Conversation** e **standard**. O harness determina quais recursos o agente pode usar e como ele executa tarefas.
 
-Os cursos Recruit e Operative oferecem percursos práticos focados nos harnesses **standard** e **Microsoft Copilot**. Essa estrutura de cursos não é uma lista completa de tudo o que o Copilot Studio pode criar.
+Nesta edição, o Recruit tem duas trilhas: **harness padrão** e **Microsoft Copilot harness**. O Operative aprofunda a criação de sistemas multiagente no harness padrão.
 
 > [!NOTE]
 > A criação de aplicativos e a experiência de agente Customer Conversation estão em versão prévia. Disponibilidade, pré-requisitos e cobrança dependem do artefato e do harness escolhidos. Consulte a [visão geral do Copilot Studio (em inglês)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio), a [visão geral dos aplicativos (em inglês)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview) e a [comparação de harnesses (em inglês)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview).
@@ -39,16 +39,17 @@ A **Copilot Studio Agent Academy** é um programa de treinamento em várias fase
 
 | Patente | Nível | Status | Imagem |
 | --- | :---: | --- | --- |
-| 🟢 **Recruit** | • | <action-button href="/recruit/" label="Começar (em inglês)" icon="🚀" /> | ![Distintivo Recruit](/images/mcs-agent-academy-recruit-badge.png){ width="300" } |
-| 🔵 **Operative** | •• | <action-button href="/operative/" label="Começar (em inglês)" icon="🚀" /> | ![Distintivo Operative](/images/mcs-agent-academy-operative-badge.png){ width="300" } |
-| 🟡 **Commander** | ••• | Em breve | ![Distintivo Commander](/images/mcs-agent-academy-commander-badge.png){ width="300" } |
+| 🟢 **Recruit** | Iniciante | [Ver trilhas do Recruit](/pt-br/recruit/) | ![Distintivo Recruit](/images/mcs-agent-academy-recruit-badge.png){ width="80" } |
+| 🔵 **Operative** | Intermediário | [Acessar o curso Operative](/pt-br/operative/) | ![Distintivo Operative](/images/mcs-agent-academy-operative-badge.png){ width="80" } |
+| 🟡 **Commander** | Avançado | Em breve | ![Distintivo Commander](/images/mcs-agent-academy-commander-badge.png){ width="80" } |
 
-Cada nível se baseia no anterior. Conclua sua missão Recruit e continue para elevar suas credenciais de agente.
+Cada nível se baseia no anterior. Se ainda não criou agentes no Copilot Studio, comece pelo Recruit.
 
 ## 🎯 Special Ops {#special-ops}
 
 As **Special Ops** são missões independentes e pontuais que se concentram em um tópico ou integração específicos. Não exigem concluir nenhuma patente e podem ser realizadas a qualquer momento, em qualquer ordem. Pense nelas como missões paralelas para aprimorar uma habilidade específica.
-<action-button href="/special-ops/" label="Ver Special Ops (em inglês)" icon="🚀" />
+
+<action-button href="/pt-br/special-ops/" label="Ver Special Ops" icon="🚀" />
 
 ## 🤝 Cowork Collective {#cowork-collective}
 

@@ -34,7 +34,7 @@ Boas-vindas de volta, Operative. Seus agentes se tornaram sofisticados, mas com 
 Sua missão é a **Operation Safe Harbor**: implementar controles robustos de moderação de conteúdo e segurança de IA para o Interview Agent. Enquanto seus agentes processam currículos e conduzem entrevistas, é fundamental evitar conteúdo prejudicial, manter padrões profissionais e proteger dados sensíveis. Nesta missão, você configurará a filtragem de conteúdo, definirá proteções de segurança e projetará respostas personalizadas para entradas inadequadas, usando os recursos de moderação empresariais do Microsoft Copilot Studio. Ao final, seu sistema de contratação equilibrará recursos poderosos de IA com funcionalidades responsáveis e em conformidade com a legislação.
 
 > [!NOTE]
-> Se sua tela do Copilot Studio estiver diferente das capturas desta lição, desative **New Experience** (nova experiência) no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -411,7 +411,7 @@ Vamos explorar como funciona a filtragem de conteúdo de IA responsável e como 
 
 1. **Salve** o tópico.
 
-1. **Publique** o agente e abra-o no **Teams** usando o conhecimento adquirido na [missão anterior de Recruit sobre publicação (em inglês)](/recruit/11-publish-your-agent/).
+1. **Publique** o agente e abra-o no **Teams** usando o conhecimento adquirido na [missão anterior de Recruit sobre publicação](/pt-br/recruit/11-publish-your-agent/).
 
 1. **Teste o fallback** experimentando novamente as perguntas potencialmente filtradas e observe a resposta.  
     ![Conteúdo filtrado no M365 Copilot](/operative/06-ai-safety/assets/6-filtering-in-m365-copilot.png)

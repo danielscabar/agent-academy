@@ -36,7 +36,7 @@ Boas-vindas, Recruit. Antes de começar a criar seu primeiro agente de IA, você
 Este resumo apresenta os sistemas, as credenciais de acesso e as etapas de configuração necessários para atuar com sucesso no ecossistema Microsoft 365.
 
 > [!IMPORTANT] Esta missão usa a interface clássica do Copilot Studio
-> O Microsoft Copilot Studio está disponibilizando uma nova interface de usuário (UI). As capturas de tela e as etapas desta missão usam a **experiência clássica**. Se sua tela estiver diferente, desative **New Experience** no canto superior direito antes de continuar.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 

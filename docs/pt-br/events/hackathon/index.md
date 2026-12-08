@@ -5,7 +5,7 @@ lastUpdated: false
 # 🏆 Agent Academy Hackathon {#🏆-agent-academy-hackathon}
 
 > [!NOTE]
-> A tradução das informações legais e regras nesta página é informativa. Em caso de divergência, prevalece o [original em inglês](/events/hackathon/). As [regras oficiais traduzidas](/pt-br/events/hackathon/OFFICIAL_RULES) também apontam para o original prevalente.
+> A tradução das informações legais e regras nesta página é informativa. Em caso de divergência, prevalece o [original em inglês](/pt-br/events/hackathon/). As [regras oficiais traduzidas](/pt-br/events/hackathon/OFFICIAL_RULES) também apontam para o original prevalente.
 
 ![Banner do hackathon](/events/hackathon/assets/AgentAcademyHackBanner.png)
 
@@ -68,7 +68,7 @@ Os participantes escolheram a trilha correspondente ao seu nível de experiênci
 
 Crie um agente acessível a iniciantes que demonstre os fundamentos essenciais da criação de agentes. As inscrições devem mostrar um caso de uso claro, instruções bem definidas, fontes de conhecimento relevantes e uma experiência funcional que ajude o usuário a concluir uma tarefa real.
 
-[Ver currículo Recruit (em inglês) →](/recruit/)
+[Ver currículo Recruit →](/pt-br/recruit/)
 :::
 
 ::: details 🔵 Operative
@@ -76,7 +76,7 @@ Crie um agente acessível a iniciantes que demonstre os fundamentos essenciais d
 
 Crie uma solução de agente mais avançada que demonstre orquestração entre vários agentes, fluxos de agente e integração de prompts de IA. As inscrições devem mostrar como os agentes podem coordenar trabalho, acionar ou apoiar processos de negócios, usar prompts para raciocinar sobre informações e produzir resultados úteis além de uma experiência básica de agente único.
 
-[Ver currículo Operative (em inglês) →](/operative/)
+[Ver currículo Operative →](/pt-br/operative/)
 :::
 
 ::: details 🎯 Special Ops
@@ -84,7 +84,7 @@ Crie uma solução de agente mais avançada que demonstre orquestração entre v
 
 Crie um agente ou uma capacidade de agente que explore um cenário avançado específico. As inscrições podem incluir integrações MCP, sistemas externos, ações avançadas, saídas estruturadas, padrões de avaliação ou outros conceitos direcionados de criação de agentes das missões Special Ops.
 
-[Ver Special Ops (em inglês) →](/special-ops/)
+[Ver Special Ops →](/pt-br/special-ops/)
 :::
 
 ::: details 🤝 Cowork Collective

@@ -43,7 +43,7 @@ Boas-vindas, agente. Sua missão — se decidir aceitá-la — é se tornar um *
 
 ## ⚙️ Pré-requisitos {#prerequisites}
 
-Esta missão pressupõe que você concluiu o [curso Operative (em inglês)](/operative/) e tem um ambiente funcional do Copilot Studio. Além disso, instale:
+Esta missão pressupõe que você concluiu o [curso Operative](/pt-br/operative/) e tem um ambiente funcional do Copilot Studio. Além disso, instale:
 
 - **Visual Studio Code** - Baixe e instale de [code.visualstudio.com](https://code.visualstudio.com/). Escolha o instalador do seu sistema operacional (Windows, macOS ou Linux).
 - **Node.js (LTS)** - Exigido pela extensão Copilot Studio para VS Code. Baixe de [nodejs.org](https://nodejs.org/). Escolha **LTS**. Verifique com `node --version` no terminal.

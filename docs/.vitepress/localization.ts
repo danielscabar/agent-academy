@@ -1,9 +1,5 @@
 export type SiteLocale = "en" | "pt-BR";
 
-export const untranslatedSections = new Set([
-  "commander-preview", "intelligence-officer", "operative-nextgen", "operative-v2",
-]);
-
 export function sourcePath(value: string): string {
   return value.replace(/^\/?pt-br\//, "/");
 }
@@ -12,19 +8,7 @@ export function localizedPath(value: string, locale: SiteLocale): string {
   value = value.replace(/^((?:\/pt-br)?\/(?:tags|products|industries)\/[^/?#]+)\/(?=[?#]|$)/, "$1");
   if (locale === "en" || !value.startsWith("/") || value.startsWith("//")) return value;
   if (value.startsWith("/pt-br/")) return value;
-  const section = value.slice(1).split("/")[0];
-  if (untranslatedSections.has(section)) return value;
   return `/pt-br${value}`;
-}
-
-export function languageTarget(relativePath: string, locale: SiteLocale): string {
-  const original = sourcePath(`/${relativePath}`);
-  const route = original.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
-  if (locale === "en") return route;
-  return untranslatedSections.has(route.slice(1).split("/")[0]) ||
-    /\/(?:assets|images|source|test-data|skill)(?:\/|$)/.test(route)
-    ? "/pt-br/"
-    : localizedPath(route, locale);
 }
 
 export const portuguese: Record<string, string> = {
@@ -33,6 +17,7 @@ export const portuguese: Record<string, string> = {
   "Our Team": "Nossa equipe",
   "Recent Changes": "Alterações recentes",
   "Videos": "Vídeos",
+  "Standard harness": "Harness padrão",
   "Courses": "Cursos",
   "Labs": "Laboratórios",
   "Events": "Eventos",

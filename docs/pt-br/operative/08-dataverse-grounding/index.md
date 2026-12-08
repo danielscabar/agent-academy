@@ -37,7 +37,7 @@ Nesta missão, você aprimorará seu prompt personalizado com a **fundamentaçã
 Sua missão: integrar dados de cargos e critérios de avaliação em tempo real ao fluxo de análise de currículos, criando um sistema que se atualiza sozinho e acompanha os requisitos de contratação da organização.
 
 > [!NOTE]
-> Se sua tela do Copilot Studio estiver diferente das capturas desta lição, desative **New Experience** (nova experiência) no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -287,7 +287,7 @@ Primeiro, vamos examinar as tabelas do Dataverse usadas na fundamentação:
 Para permitir que nosso Application Intake Agent crie Job Roles com base nos cargos sugeridos, precisamos criar um fluxo de agente. O agente chamará essa ferramenta para cada um dos cargos sugeridos em que o candidato tiver interesse.
 
 > [!TIP] Expressões de fluxos de agentes
-> É muito importante seguir exatamente as instruções de nomenclatura dos nós e de inserção das expressões, pois as expressões fazem referência aos nós anteriores pelo nome! Consulte a [missão de fluxos de agentes de Recruit (em inglês)](/recruit/09-add-an-agent-flow/#you-mentioned-expressions-what-are-expressions) para uma revisão rápida!
+> É muito importante seguir exatamente as instruções de nomenclatura dos nós e de inserção das expressões, pois as expressões fazem referência aos nós anteriores pelo nome! Consulte a [missão de fluxos de agentes de Recruit](/pt-br/recruit/09-add-an-agent-flow/#you-mentioned-expressions-what-are-expressions) para uma revisão rápida!
 
 1. No **Hiring Agent**, selecione a guia **Agents** (agentes) e abra o agente filho **Application Intake Agent**.
 

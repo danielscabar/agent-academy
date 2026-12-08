@@ -39,7 +39,7 @@ Boas-vindas de volta, Recruit. Você criou um agente que escuta, aprende e respo
 Com tópicos e gatilhos, seu agente pode:
 
 > [!IMPORTANT] Esta missão usa a experiência clássica do Copilot Studio
-> Se sua tela do Copilot Studio estiver diferente das capturas desta missão, desative **New Experience** no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 - Reconhecer intenções
 

@@ -34,7 +34,7 @@
           :class="`meta-pill--${harness.slug}`"
         >
           <span class="harness-dot" aria-hidden="true"></span>
-          {{ harness.label }}
+          {{ t(harness.label) }}
         </span>
       </span>
     </span>
@@ -71,7 +71,7 @@ const PRODUCT_LABELS = Object.fromEntries(productData.map((p) => [p.slug, p.labe
 const TAG_LABELS = Object.fromEntries(tagData.map((t) => [t.slug, t.label]));
 const INDUSTRY_LABELS = Object.fromEntries(industryData.map((i) => [i.slug, i.label]));
 const HARNESS_LABELS: Record<string, string> = {
-  "standard": "Standard",
+  "standard": "Standard harness",
   "copilot-chat": "Copilot Chat",
   "microsoft-copilot": "Microsoft Copilot",
 };

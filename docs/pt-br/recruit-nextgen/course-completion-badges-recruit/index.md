@@ -5,8 +5,8 @@ prev:
   text: Entenda o licenciamento
   link: /pt-br/recruit-nextgen/09-understanding-licensing
 next:
-  text: Visão geral de Operative (em inglês)
-  link: /operative
+  text: Visão geral de Operative
+  link: /pt-br/operative/
 short-description: Solicite seu selo e registre sua conquista!
 difficulty: 1
 codename: OPERAÇÃO CONCLUSÃO DO CURSO
@@ -102,7 +102,7 @@ Sem conta = sem emissão do selo (mesmo com um envio válido).
 🎖 Parabéns, Recruit.  
 Você não apenas leu sobre um conceito: você *construiu algo*.
 
-Próxima etapa: **[treinamento Operative (em inglês)](/operative/)**.
+Próxima etapa: **[treinamento Operative](/pt-br/operative/)**.
 
 ## 📚 Recursos táticos {#tactical-resources}
 

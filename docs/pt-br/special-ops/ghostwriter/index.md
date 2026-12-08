@@ -123,7 +123,7 @@ energético e nunca apelativo. Encaminhe cada solicitação à Skill certa.
 
 ## ⚙️ Pré-requisitos {#prerequisites}
 
-- Um ambiente **Microsoft Copilot Studio** com **Microsoft Copilot harness** habilitado — [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com). Se não tiver conta, consulte a [configuração do curso (em inglês)](/recruit/00-course-setup/) para uma avaliação gratuita.
+- Um ambiente **Microsoft Copilot Studio** com **Microsoft Copilot harness** habilitado — [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com). Se não tiver conta, consulte a [configuração do curso](/pt-br/recruit/00-course-setup/) para uma avaliação gratuita.
 - Um agente com **Microsoft Copilot harness**. Ative **New experience**, crie ou abra um agente e confirme que **Skills** aparece na guia **Build** (criação). Caso contrário, contate o administrador para confirmar a disponibilidade do harness no ambiente.
 - Um editor Markdown de sua preferência
 
@@ -296,7 +296,7 @@ Baixe os três arquivos preparados antes de continuar:
 
 <download-files path="special-ops/ghostwriter/assets/skills" filename="ghostwriter-skills.zip" label="Baixar os arquivos de Skill preparados" />
 
-1. Extraia `ghostwriter-skills.zip`, que contém três Skills Markdown separadas, e abra e revise [`seo-audit.md` (em inglês)](/special-ops/ghostwriter/assets/skills/seo-audit.md).
+1. Extraia `ghostwriter-skills.zip`, que contém três Skills Markdown separadas, e abra e revise [`seo-audit.md` (em inglês)](https://github.com/microsoft/agent-academy/blob/main/docs/special-ops/ghostwriter/assets/skills/seo-audit.md).
 
     > [!WARNING]
     > Antes de carregar *qualquer* Skill, leia-a. Abra `seo-audit.md` e percorra cada linha. Uma Skill orienta o comportamento do agente: revise-a como um pull request. (Esta é segura; o importante é criar o hábito.)
@@ -315,7 +315,7 @@ Baixe os três arquivos preparados antes de continuar:
 
 Agora repita o padrão de upload com uma Skill que adapta conteúdo longo para canais sociais individuais.
 
-1. Abra `repurpose-to-social.md` dos arquivos extraídos e leia-o rapidamente. Também pode [visualizar o arquivo online (em inglês)](/special-ops/ghostwriter/assets/skills/repurpose-to-social.md).
+1. Abra `repurpose-to-social.md` dos arquivos extraídos e leia-o rapidamente. Também pode [visualizar o arquivo online (em inglês)](https://github.com/microsoft/agent-academy/blob/main/docs/special-ops/ghostwriter/assets/skills/repurpose-to-social.md).
 
 1. Selecione **Add skill → Upload a skill**.
 1. Arraste `repurpose-to-social.md` para a área de upload. Selecione-o em **Skills** e confirme que todas as propriedades foram mapeadas corretamente.
@@ -326,7 +326,7 @@ Agora repita o padrão de upload com uma Skill que adapta conteúdo longo para c
 
 Complete o conjunto central de Skills adicionando um procedimento reutilizável de revisão da voz da marca.
 
-1. Abra e leia `brand-voice-check.md` dos arquivos extraídos. Também pode [visualizar o arquivo online (em inglês)](/special-ops/ghostwriter/assets/skills/brand-voice-check.md).
+1. Abra e leia `brand-voice-check.md` dos arquivos extraídos. Também pode [visualizar o arquivo online (em inglês)](https://github.com/microsoft/agent-academy/blob/main/docs/special-ops/ghostwriter/assets/skills/brand-voice-check.md).
 
 1. Selecione **Add skill → Upload a skill**.
 1. Arraste `brand-voice-check.md` para a área de upload. Selecione-o em **Skills** e confirme que todas as propriedades foram mapeadas corretamente.

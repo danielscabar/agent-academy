@@ -45,7 +45,7 @@ Nesta missão, você criará:
 
 ## ⚙️ Pré-requisitos {#prerequisites}
 
-- Conta de avaliação ou paga do Microsoft Copilot Studio com acesso ao **Microsoft Copilot harness**. Se não tiver uma, consulte as instruções de [configuração do curso (em inglês)](/recruit/00-course-setup/) para obter uma avaliação gratuita.
+- Conta de avaliação ou paga do Microsoft Copilot Studio com acesso ao **Microsoft Copilot harness**. Se não tiver uma, consulte as instruções de [configuração do curso](/pt-br/recruit/00-course-setup/) para obter uma avaliação gratuita.
 
 > [!IMPORTANT] Cobrança do Microsoft Copilot harness
 > Esta missão usa o **Microsoft Copilot harness no Microsoft Copilot Studio**, com cobrança baseada em uso. Criar, testar em Preview, avaliar e usar o agente pode consumir **Copilot Credits**. Leia a [visão geral da cobrança de Copilot Credits (em inglês)](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview) antes de começar.

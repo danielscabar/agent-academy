@@ -2,9 +2,8 @@
 
 This repo is for hosting a three part course for people who want to build agents with Microsoft Copilot Studio.
 
-Please visit Copilot Studio Agent Academy at [https://aka.ms/agent-academy](https://aka.ms/agent-academy).
-
-Leia também em [português do Brasil](https://danielscabar.github.io/agent-academy/pt-br/).
+Acesse a [Copilot Studio Agent Academy em português do Brasil](https://danielscabar.github.io/agent-academy/pt-br/).
+Esta edição é publicada neste fork. O [projeto original](https://github.com/microsoft/agent-academy) é mantido separadamente.
 
 ---
 

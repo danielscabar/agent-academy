@@ -18,10 +18,10 @@ Escolha uma [apresentação para palestrantes](/pt-br/events/workshops/presentat
 
 | Workshop | Harness e componentes de construção | Currículo |
 |---|---|---|
-| Recruit (curso standard) | Harness standard: tópicos, conhecimento, ferramentas, instruções e fluxos de agente. A missão 03 apresenta separadamente um agente declarativo para o Microsoft 365 Copilot. | [Curso Recruit standard (em inglês)](/recruit/standard/) |
-| Operative (curso standard) | Harness standard: agentes filhos e conectados, prompts, fluxos de agente e fundamentação no Dataverse. | [Curso Operative standard (em inglês)](/operative/standard/) |
-| Recruit NextGen | Harness Microsoft Copilot: instruções, conhecimento, ferramentas, habilidades e fluxos de trabalho. | [Recruit NextGen (em inglês)](/recruit-nextgen/) |
-| Operative NextGen | Harness Microsoft Copilot: um Hiring Agent, Interview Agent conectado, Dataverse MCP, habilidades Python, fluxos de trabalho e avaliações. | [Operative NextGen (em inglês)](/operative-nextgen/) |
+| Recruit (curso standard) | Harness standard: tópicos, conhecimento, ferramentas, instruções e fluxos de agente. A missão 03 apresenta separadamente um agente declarativo para o Microsoft 365 Copilot. | [Curso Recruit standard](/pt-br/recruit/standard/) |
+| Operative (curso standard) | Harness standard: agentes filhos e conectados, prompts, fluxos de agente e fundamentação no Dataverse. | [Curso Operative standard](/pt-br/operative/standard/) |
+| Recruit NextGen | Harness Microsoft Copilot: instruções, conhecimento, ferramentas, habilidades e fluxos de trabalho. | [Recruit NextGen](/pt-br/recruit-nextgen/) |
+| Operative NextGen | Harness Microsoft Copilot: um Hiring Agent, Interview Agent conectado, Dataverse MCP, habilidades Python, fluxos de trabalho e avaliações. | [Operative NextGen (em inglês)](https://microsoft.github.io/agent-academy/operative-nextgen/) |
 
 Use **Microsoft Copilot harness** para o ambiente de execução e **Microsoft Copilot harness experience** para a interface de criação. O produto ainda pode mostrar **GitHub Copilot** durante a implantação do novo nome; cite o rótulo que os participantes realmente precisam selecionar. Isso não renomeia o assistente de programação GitHub Copilot.
 
@@ -32,7 +32,7 @@ Nos cursos standard, abra o menu **…** da página inicial e selecione **Open c
 :::
 
 ::: info Vai apresentar um workshop NextGen?
-Use a agenda de dia inteiro da apresentação NextGen correspondente, não os cronogramas do curso standard abaixo. Revise a [configuração do Recruit NextGen (em inglês)](/recruit-nextgen/00-course-setup/) ou os [pré-requisitos do Operative NextGen (em inglês)](/operative-nextgen/#prerequisites) e a [configuração do Hiring Hub (em inglês)](/operative-nextgen/01-get-started/) antes de apresentar. Operative NextGen se baseia em Recruit NextGen. Confirme acesso ao Microsoft 365 Copilot e Copilot Credits antes da chegada dos participantes.
+Use a agenda de dia inteiro da apresentação NextGen correspondente, não os cronogramas do curso standard abaixo. Revise a [configuração do Recruit NextGen](/pt-br/recruit-nextgen/00-course-setup/) ou os [pré-requisitos do Operative NextGen (em inglês)](https://microsoft.github.io/agent-academy/operative-nextgen/#prerequisites) e a [configuração do Hiring Hub (em inglês)](https://microsoft.github.io/agent-academy/operative-nextgen/01-get-started/) antes de apresentar. Operative NextGen se baseia em Recruit NextGen. Confirme acesso ao Microsoft 365 Copilot e Copilot Credits antes da chegada dos participantes.
 :::
 
 Cada apresentação contém: slide de título, boas-vindas/agenda/configuração/cenário e, para cada módulo: um **slide separador**, um **slide conceitual** (a “breve apresentação”) e um **slide de orientação** (objetivos + etapas do laboratório).
@@ -93,16 +93,16 @@ Fontes: [acesso e restrições de avaliação (em inglês)][access], [perguntas 
 
 | Requisito | Observações |
 |-------------|-------|
-| Recruit standard | Prepare o site IT Help Desk do SharePoint, as listas **Devices** e **Tickets**, as linhas de dispositivos de exemplo e a coluna de hiperlink **Image** da [configuração standard (em inglês)](/recruit/00-course-setup/). A missão 07 recupera dispositivos; a missão 08 os usa em Adaptive Cards. Planeje o acesso adequado para o exercício de agente declarativo da missão 03 e o exercício de publicação da missão 11. |
-| Recruit NextGen | Conclua a [configuração NextGen (em inglês)](/recruit-nextgen/00-course-setup/), incluindo a lista **EmployeeAssets** e os arquivos do curso. Confirme acesso ao Microsoft 365 Copilot e Copilot Credits. Não substitua os arquivos NextGen pelo esquema da lista Devices do curso standard. |
+| Recruit standard | Prepare o site IT Help Desk do SharePoint, as listas **Devices** e **Tickets**, as linhas de dispositivos de exemplo e a coluna de hiperlink **Image** da [configuração standard](/pt-br/recruit/00-course-setup/). A missão 07 recupera dispositivos; a missão 08 os usa em Adaptive Cards. Planeje o acesso adequado para o exercício de agente declarativo da missão 03 e o exercício de publicação da missão 11. |
+| Recruit NextGen | Conclua a [configuração NextGen](/pt-br/recruit-nextgen/00-course-setup/), incluindo a lista **EmployeeAssets** e os arquivos do curso. Confirme acesso ao Microsoft 365 Copilot e Copilot Credits. Não substitua os arquivos NextGen pelo esquema da lista Devices do curso standard. |
 
 ### Pré-requisitos do Operative por harness {#operative-prerequisites-by-harness}
 
 | Requisito | Observações |
 |-------------|-------|
-| Operative standard | Conclua Recruit standard ou tenha experiência equivalente. Baixe a [solução e os dados de exemplo da missão 01 (em inglês)](/operative/01-get-started/) e confirme as permissões de importação. Verifique previamente publicação de agentes conectados, ferramentas de prompt, Outlook, Teams e acesso ao aplicativo baseado em modelo. |
+| Operative standard | Conclua Recruit standard ou tenha experiência equivalente. Baixe a [solução e os dados de exemplo da missão 01](/pt-br/operative/01-get-started/) e confirme as permissões de importação. Verifique previamente publicação de agentes conectados, ferramentas de prompt, Outlook, Teams e acesso ao aplicativo baseado em modelo. |
 | Missão 10 de Operative standard | Trate o exercício antigo de MCP User/Calendar como um **laboratório opcional de compatibilidade**. A Microsoft agora desaconselha essas ferramentas de versão prévia específicas de aplicativos para produção ou novos projetos. Verifique disponibilidade, consentimento, um gerente configurado, caixas de correio de teste provisionadas e dados de calendário antes de apresentar. |
-| Operative NextGen | Conclua Recruit NextGen e a [configuração do Hiring Hub (em inglês)](/operative-nextgen/01-get-started/). Verifique servidor MCP do Dataverse, publicação de agentes conectados, habilidades Python, conexões Outlook/Teams, acesso ao Work IQ e saldo de créditos para avaliações. Use currículos sintéticos. |
+| Operative NextGen | Conclua Recruit NextGen e a [configuração do Hiring Hub (em inglês)](https://microsoft.github.io/agent-academy/operative-nextgen/01-get-started/). Verifique servidor MCP do Dataverse, publicação de agentes conectados, habilidades Python, conexões Outlook/Teams, acesso ao Work IQ e saldo de créditos para avaliações. Use currículos sintéticos. |
 
 O suporte a MCP por si só não é um requisito geral de Frontier. MCP no harness standard exige **orquestração generativa**; o acesso a um serviço específico em versão prévia depende dos requisitos atuais e da política do locatário. A antiga missão 10 standard ainda descreve inscrição no Frontier, portanto não garanta que a inscrição disponibilizará esses servidores. Se estiverem ausentes, pule esse laboratório opcional. Para novas integrações do Microsoft 365, use [Work IQ no harness Microsoft Copilot (em inglês)][work-iq] e o curso NextGen em vez de substituí-lo silenciosamente nas etapas do laboratório standard. Consulte os avisos de compatibilidade de [User (em inglês)][user-tools] e [Calendar (em inglês)][calendar-tools].
 
@@ -143,21 +143,21 @@ Abrange: missões 01–12, com a missão 00 concluída como preparação. A orde
 | Tempo | Atividade | Módulo(s) |
 |------|----------|-----------|
 | 0:00 | Boas-vindas, logística, verificação do ambiente | — |
-| 0:15 | Apresentação: introdução aos agentes | [01 (em inglês)](/recruit/01-introduction-to-agents/) |
-| 0:30 | Apresentação: fundamentos do Copilot Studio | [02 (em inglês)](/recruit/02-copilot-studio-fundamentals/) |
-| 0:50 | **Laboratório: criar um agente declarativo + prompt** | [03 (em inglês)](/recruit/03-create-a-declarative-agent-for-M365Copilot/) |
+| 0:15 | Apresentação: introdução aos agentes | [01](/pt-br/recruit/01-introduction-to-agents/) |
+| 0:30 | Apresentação: fundamentos do Copilot Studio | [02](/pt-br/recruit/02-copilot-studio-fundamentals/) |
+| 0:50 | **Laboratório: criar um agente declarativo + prompt** | [03](/pt-br/recruit/03-create-a-declarative-agent-for-M365Copilot/) |
 | 1:35 | Intervalo | — |
-| 1:50 | **Laboratório: criar uma solução** | [04 (em inglês)](/recruit/04-creating-a-solution/) |
-| 2:10 | **Laboratório: personalizar o modelo Safe Travels** | [05 (em inglês)](/recruit/05-using-prebuilt-agents/) |
+| 1:50 | **Laboratório: criar uma solução** | [04](/pt-br/recruit/04-creating-a-solution/) |
+| 2:10 | **Laboratório: personalizar o modelo Safe Travels** | [05](/pt-br/recruit/05-using-prebuilt-agents/) |
 | 2:45 | Almoço | — |
-| 3:30 | **Laboratório: criar o agente personalizado + conhecimento** | [06 (em inglês)](/recruit/06-create-agent-from-conversation/) |
-| 4:10 | **Laboratório: adicionar o tópico Available Devices + ferramenta** | [07 (em inglês)](/recruit/07-add-new-topic-with-trigger/) |
+| 3:30 | **Laboratório: criar o agente personalizado + conhecimento** | [06](/pt-br/recruit/06-create-agent-from-conversation/) |
+| 4:10 | **Laboratório: adicionar o tópico Available Devices + ferramenta** | [07](/pt-br/recruit/07-add-new-topic-with-trigger/) |
 | 4:45 | Intervalo | — |
-| 5:00 | **Laboratório: adicionar o cartão Device Request** | [08 (em inglês)](/recruit/08-add-adaptive-card/) |
-| 5:30 | **Laboratório: adicionar o fluxo de agente Device Request** | [09 (em inglês)](/recruit/09-add-an-agent-flow/) |
-| 6:05 | **Laboratório: adicionar o gatilho de evento de ticket do SharePoint** | [10 (em inglês)](/recruit/10-add-event-triggers/) |
-| 6:35 | **Laboratório: publicar seu agente** | [11 (em inglês)](/recruit/11-publish-your-agent/) |
-| 7:00 | Discussão: licenciamento e Copilot Credits | [12 (em inglês)](/recruit/12-understanding-licensing/) |
+| 5:00 | **Laboratório: adicionar o cartão Device Request** | [08](/pt-br/recruit/08-add-adaptive-card/) |
+| 5:30 | **Laboratório: adicionar o fluxo de agente Device Request** | [09](/pt-br/recruit/09-add-an-agent-flow/) |
+| 6:05 | **Laboratório: adicionar o gatilho de evento de ticket do SharePoint** | [10](/pt-br/recruit/10-add-event-triggers/) |
+| 6:35 | **Laboratório: publicar seu agente** | [11](/pt-br/recruit/11-publish-your-agent/) |
+| 7:00 | Discussão: licenciamento e Copilot Credits | [12](/pt-br/recruit/12-understanding-licensing/) |
 | 7:15 | Encerramento, perguntas e respostas, orientação sobre distintivo | — |
 | 7:30 | Fim | — |
 
@@ -178,19 +178,19 @@ Abrange: missões 01–09, uma demonstração opcional de compatibilidade da mis
 | Tempo | Atividade | Módulo(s) |
 |------|----------|-----------|
 | 0:00 | Boas-vindas, verificação do ambiente, importação da solução | — |
-| 0:20 | **Laboratório: primeiros passos com o Hiring Agent** | [01 (em inglês)](/operative/01-get-started/) |
-| 0:50 | **Laboratório: redigir instruções do agente** | [02 (em inglês)](/operative/02-agent-instructions/) |
-| 1:20 | **Laboratório: multiagente com agentes conectados** | [03 (em inglês)](/operative/03-multi-agent/) |
+| 0:20 | **Laboratório: primeiros passos com o Hiring Agent** | [01](/pt-br/operative/01-get-started/) |
+| 0:50 | **Laboratório: redigir instruções do agente** | [02](/pt-br/operative/02-agent-instructions/) |
+| 1:20 | **Laboratório: multiagente com agentes conectados** | [03](/pt-br/operative/03-multi-agent/) |
 | 2:00 | Intervalo | — |
-| 2:15 | **Laboratório: automatizar com gatilhos** | [04 (em inglês)](/operative/04-automate-triggers/) |
-| 2:55 | **Laboratório: entender modelos de agente** | [05 (em inglês)](/operative/05-model-selection/) |
-| 3:20 | **Laboratório: segurança de IA e moderação de conteúdo** | [06 (em inglês)](/operative/06-ai-safety/) |
+| 2:15 | **Laboratório: automatizar com gatilhos** | [04](/pt-br/operative/04-automate-triggers/) |
+| 2:55 | **Laboratório: entender modelos de agente** | [05](/pt-br/operative/05-model-selection/) |
+| 3:20 | **Laboratório: segurança de IA e moderação de conteúdo** | [06](/pt-br/operative/06-ai-safety/) |
 | 3:50 | Almoço | — |
-| 4:20 | **Laboratório: extrair conteúdo de currículos** | [07 (em inglês)](/operative/07-multimodal-prompts/) |
-| 4:50 | **Laboratório: fundamentação no Dataverse** | [08 (em inglês)](/operative/08-dataverse-grounding/) |
+| 4:20 | **Laboratório: extrair conteúdo de currículos** | [07](/pt-br/operative/07-multimodal-prompts/) |
+| 4:50 | **Laboratório: fundamentação no Dataverse** | [08](/pt-br/operative/08-dataverse-grounding/) |
 | 5:20 | Intervalo | — |
-| 5:35 | **Laboratório: gerar um documento de preparação para entrevista** | [09 (em inglês)](/operative/09-document-generation/) |
-| 6:00 | **Demonstração opcional: laboratório de compatibilidade MCP** | [10 (em inglês)](/operative/10-mcp/) |
+| 5:35 | **Laboratório: gerar um documento de preparação para entrevista** | [09](/pt-br/operative/09-document-generation/) |
+| 6:00 | **Demonstração opcional: laboratório de compatibilidade MCP** | [10](/pt-br/operative/10-mcp/) |
 | 6:20 | Encerramento, perguntas e respostas, solicitação de distintivo | — |
 | 6:30 | Fim | — |
 
@@ -203,15 +203,15 @@ Ideal para: treinamento aprofundado em que os participantes querem concluir toda
 | Tempo | Atividade | Módulo(s) |
 |------|----------|-----------|
 | 0:00 | Boas-vindas, verificação do ambiente | — |
-| 0:20 | **Laboratório: primeiros passos com o Hiring Agent** | [01 (em inglês)](/operative/01-get-started/) |
-| 0:50 | **Laboratório: redigir instruções do agente** | [02 (em inglês)](/operative/02-agent-instructions/) |
-| 1:30 | **Laboratório: multiagente com agentes conectados** | [03 (em inglês)](/operative/03-multi-agent/) |
+| 0:20 | **Laboratório: primeiros passos com o Hiring Agent** | [01](/pt-br/operative/01-get-started/) |
+| 0:50 | **Laboratório: redigir instruções do agente** | [02](/pt-br/operative/02-agent-instructions/) |
+| 1:30 | **Laboratório: multiagente com agentes conectados** | [03](/pt-br/operative/03-multi-agent/) |
 | 2:20 | Intervalo | — |
-| 2:35 | **Laboratório: automatizar com gatilhos** | [04 (em inglês)](/operative/04-automate-triggers/) |
-| 3:25 | **Laboratório: entender modelos de agente** | [05 (em inglês)](/operative/05-model-selection/) |
+| 2:35 | **Laboratório: automatizar com gatilhos** | [04](/pt-br/operative/04-automate-triggers/) |
+| 3:25 | **Laboratório: entender modelos de agente** | [05](/pt-br/operative/05-model-selection/) |
 | 4:00 | Almoço | — |
-| 4:30 | **Laboratório: segurança de IA e moderação de conteúdo** | [06 (em inglês)](/operative/06-ai-safety/) |
-| 5:10 | **Laboratório: extrair conteúdo de currículos** | [07 (em inglês)](/operative/07-multimodal-prompts/) |
+| 4:30 | **Laboratório: segurança de IA e moderação de conteúdo** | [06](/pt-br/operative/06-ai-safety/) |
+| 5:10 | **Laboratório: extrair conteúdo de currículos** | [07](/pt-br/operative/07-multimodal-prompts/) |
 | 5:50 | Encerramento do dia 1 | — |
 | 6:00 | Fim | — |
 
@@ -220,11 +220,11 @@ Ideal para: treinamento aprofundado em que os participantes querem concluir toda
 | Tempo | Atividade | Módulo(s) |
 |------|----------|-----------|
 | 0:00 | Boas-vindas do dia 2, recapitulação | — |
-| 0:15 | **Laboratório: fundamentação no Dataverse** | [08 (em inglês)](/operative/08-dataverse-grounding/) |
-| 0:55 | **Laboratório: gerar um documento de preparação para entrevista** | [09 (em inglês)](/operative/09-document-generation/) |
+| 0:15 | **Laboratório: fundamentação no Dataverse** | [08](/pt-br/operative/08-dataverse-grounding/) |
+| 0:55 | **Laboratório: gerar um documento de preparação para entrevista** | [09](/pt-br/operative/09-document-generation/) |
 | 1:35 | Intervalo | — |
-| 1:50 | **Laboratório opcional: exercício de compatibilidade MCP**, ou recuperação supervisionada se indisponível | [10 (em inglês)](/operative/10-mcp/) |
-| 2:40 | **Laboratório: obter feedback do usuário com Adaptive Cards** | [11 (em inglês)](/operative/11-obtain-user-feedback/) |
+| 1:50 | **Laboratório opcional: exercício de compatibilidade MCP**, ou recuperação supervisionada se indisponível | [10](/pt-br/operative/10-mcp/) |
+| 2:40 | **Laboratório: obter feedback do usuário com Adaptive Cards** | [11](/pt-br/operative/11-obtain-user-feedback/) |
 | 3:20 | Laboratório aberto / tempo de recuperação | — |
 | 4:20 | Discussão: padrões de produção, próximos passos | — |
 | 5:00 | Solicitação de distintivo, encerramento | — |
@@ -326,8 +326,8 @@ Estes são os problemas mais frequentes em apresentações ao vivo. Tenha estas 
 ## Recursos {#resources}
 
 - [Currículo da Agent Academy](/pt-br/)
-- [Curso Recruit standard (em inglês)](/recruit/standard/) e [Recruit NextGen (em inglês)](/recruit-nextgen/)
-- [Curso Operative standard (em inglês)](/operative/standard/) e [Operative NextGen (em inglês)](/operative-nextgen/)
+- [Curso Recruit standard](/pt-br/recruit/standard/) e [Recruit NextGen](/pt-br/recruit-nextgen/)
+- [Curso Operative standard](/pt-br/operative/standard/) e [Operative NextGen (em inglês)](https://microsoft.github.io/agent-academy/operative-nextgen/)
 - [Apresentações para palestrantes](/pt-br/events/workshops/presentationMaterials)
 - [Processo de distintivos de workshops ao vivo](/pt-br/events/workshops/#how-to-get-badges-for-your-event)
 - [Conta da Global AI Community (em inglês)](https://globalai.community/auth/login) — necessária para receber distintivos

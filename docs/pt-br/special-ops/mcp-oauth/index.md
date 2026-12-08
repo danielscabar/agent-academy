@@ -46,7 +46,7 @@ Nesta missão, você criará:
 
 ## ⚙️ Pré-requisitos {#prerequisites}
 
-- Conta de avaliação ou paga do Microsoft Copilot Studio com acesso ao **Microsoft Copilot harness**. Se não tiver uma, consulte as instruções de [configuração do curso (em inglês)](/recruit/00-course-setup/).
+- Conta de avaliação ou paga do Microsoft Copilot Studio com acesso ao **Microsoft Copilot harness**. Se não tiver uma, consulte as instruções de [configuração do curso](/pt-br/recruit/00-course-setup/).
 - Permissão para registrar aplicativos no **Microsoft Entra ID** (e conceder consentimento de administrador).
 - **Visual Studio Code**, **SDK do .NET** e CLI de **dev tunnel** instalados localmente.
 

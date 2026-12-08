@@ -37,7 +37,7 @@ Sua tarefa, se decidir aceitá-la, é a **Operation Symphony** — transformar s
 Como em uma orquestra sinfônica na qual cada músico executa sua parte em perfeita harmonia, você adicionará dois especialistas essenciais ao Hiring Agent existente: um Application Intake Agent para processar currículos automaticamente e um Interview Prep Agent para criar materiais abrangentes de entrevista. Esses agentes trabalharão juntos de forma integrada sob seu orquestrador principal.
 
 > [!NOTE]
-> Se sua tela do Copilot Studio estiver diferente das capturas desta lição, desative **New Experience** (nova experiência) no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -682,7 +682,7 @@ Agora vamos criar o agente conectado para preparação de entrevistas e adicion�
     ![Publicar](/operative/03-multi-agent/assets/02_connectedAgentPublish.png)
 
     > [!IMPORTANT]
-    > Ambientes de avaliação bloqueiam a publicação por padrão, o que significa que o Interview Agent não poderá ser selecionado como agente conectado posteriormente neste laboratório. Habilite a publicação seguindo a [etapa 4 da configuração do curso Recruit (em inglês)](/recruit/00-course-setup/#step-4-enable-ability-to-publish-with-the-copilot-studio-trial).
+    > Ambientes de avaliação bloqueiam a publicação por padrão, o que significa que o Interview Agent não poderá ser selecionado como agente conectado posteriormente neste laboratório. Habilite a publicação seguindo a [etapa 4 da configuração do curso Recruit](/pt-br/recruit/00-course-setup/#step-4-enable-ability-to-publish-with-the-copilot-studio-trial).
 
 ### 3.2.3 Conecte o Interview Prep Agent ao Hiring Agent {#_3-2-3-connect-the-interview-prep-agent-to-your-hiring-agent}
 

@@ -3,8 +3,8 @@ prev:
   text: Entenda o licenciamento
   link: /pt-br/recruit/12-understanding-licensing
 next:
-  text: Visão geral do Operative (em inglês)
-  link: /operative
+  text: Visão geral do Operative
+  link: /pt-br/operative/
 short-description: Solicite seu badge e registre sua conquista!
 difficulty: 1
 codename: OPERAÇÃO CONCLUSÃO DO CURSO
@@ -94,7 +94,7 @@ Sem conta = sem emissão do badge (mesmo com um envio válido).
 🎖 Parabéns, Recruit.  
 Você não apenas assistiu ao conteúdo: você *construiu algo*.
 
-Próximo passo: **[treinamento Operative (em inglês)](/operative/)**.
+Próximo passo: **[treinamento Operative](/pt-br/operative/)**.
 
 ## 📚 Recursos táticos {#tactical-resources}
 

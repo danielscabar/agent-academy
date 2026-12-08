@@ -24,7 +24,7 @@ Este curso prático para iniciantes apresenta o Microsoft Copilot harness e sua 
 ## Sobre esta trilha de aprendizagem {#about-this-learning-path}
 
 > [!INFO] Como esta trilha difere da trilha do harness padrão
-> A [trilha do harness padrão (em inglês)](/recruit/) foi criada antes da disponibilidade do Microsoft Copilot harness e apresenta a experiência de criação baseada em tópicos. Esta trilha retoma um cenário de negócios familiar usando uma arquitetura diferente: instruções em linguagem natural, habilidades, ferramentas e fluxos de trabalho substituem caminhos de conversa criados manualmente.
+> A [trilha do harness padrão](/pt-br/recruit/) foi criada antes da disponibilidade do Microsoft Copilot harness e apresenta a experiência de criação baseada em tópicos. Esta trilha retoma um cenário de negócios familiar usando uma arquitetura diferente: instruções em linguagem natural, habilidades, ferramentas e fluxos de trabalho substituem caminhos de conversa criados manualmente.
 >
 > Reutilizar o cenário é intencional. Isso ajuda a comparar as abordagens sem precisar aprender também um novo processo de negócios. Não significa que todo agente de suporte de TI precise do Microsoft Copilot harness; o harness certo depende de como o agente deve se comportar.
 

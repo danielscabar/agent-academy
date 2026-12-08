@@ -37,7 +37,7 @@ Sua missão, se você decidir aceitá-la, é implantar e configurar um sistema c
 Esta implantação inicial estabelece a solução que você aprimorará ao longo do curso Agent Academy Operative. Considere-a sua base de operações — a fundação sobre a qual você criará uma rede inteira de agentes especializados nas missões seguintes.
 
 > [!IMPORTANT] Esta lição usa a experiência clássica do Copilot Studio
-> O Microsoft Copilot Studio está disponibilizando uma nova experiência de criação. As capturas de tela e etapas desta lição usam a **experiência clássica**. Se sua tela estiver diferente, desative **New Experience** (nova experiência) no canto superior direito antes de continuar. Instruções atualizadas para a nova experiência estão planejadas, mas esta lição continua válida na experiência clássica.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -56,7 +56,7 @@ Antes de embarcar nesta missão, certifique-se de ter:
 - Permissões administrativas para criar soluções e agentes
 
 > [!TIP] Ajuda com os pré-requisitos:
-> Se precisar de ajuda para obter uma licença do Copilot Studio, consulte o [laboratório de configuração do curso Recruit (em inglês)](/recruit/00-course-setup/), que orienta você na configuração de um ambiente Power Platform com uma avaliação do Copilot Studio.
+> Se precisar de ajuda para obter uma licença do Copilot Studio, consulte o [laboratório de configuração do curso Recruit](/pt-br/recruit/00-course-setup/), que orienta você na configuração de um ambiente Power Platform com uma avaliação do Copilot Studio.
 
 ## 🏢 Entenda o cenário de automação de contratações {#understanding-the-hiring-automation-scenario}
 

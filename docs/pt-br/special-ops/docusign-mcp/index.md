@@ -217,7 +217,7 @@ Para concluir esta missão, você precisará dos pré-requisitos abaixo.
 - Um site SharePoint no qual possa criar uma pasta na biblioteca Documents — usada em uma etapa do fluxo
 
 > [!TIP] Ajuda com pré-requisitos:
-> Se precisar de ajuda para obter uma licença do Copilot Studio, consulte o [laboratório de configuração do curso Recruit (em inglês)](/recruit/00-course-setup/), que orienta a configuração de um ambiente Power Platform com avaliação do Copilot Studio.
+> Se precisar de ajuda para obter uma licença do Copilot Studio, consulte o [laboratório de configuração do curso Recruit](/pt-br/recruit/00-course-setup/), que orienta a configuração de um ambiente Power Platform com avaliação do Copilot Studio.
 
 ### Dois endereços de e-mail {#two-email-addresses}
 
@@ -1434,7 +1434,7 @@ Antes de criar o agente no Microsoft Copilot Studio, a boa prática é executar 
 
 ### Pré-requisitos {#prerequisites}
 
-- **Nova solução**: como boa prática, crie uma solução antes do agente. Consulte a [missão Recruit (em inglês)](/recruit/04-creating-a-solution/) para aprender.
+- **Nova solução**: como boa prática, crie uma solução antes do agente. Consulte a [missão Recruit](/pt-br/recruit/04-creating-a-solution/) para aprender.
 - **Use o Microsoft Copilot harness**: este laboratório exige esse harness, pois a ferramenta Docusign MCP Demo está disponível nele. Ative **New Experience** antes de continuar.
 
     ![Ative a nova experiência](/special-ops/docusign-mcp/assets/1.5_00_ToggleNewExperience.png)

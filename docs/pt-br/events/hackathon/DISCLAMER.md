@@ -1,7 +1,7 @@
 # Agent Academy Live Hackathon — Aviso legal {#agent-academy-live-hackathon-—-disclaimer}
 
 > [!NOTE]
-> Esta é uma tradução informativa. Ela não altera os termos. Em caso de divergência, prevalece o [aviso legal original em inglês](/events/hackathon/DISCLAMER).
+> Esta é uma tradução informativa. Ela não altera os termos. Em caso de divergência, prevalece o [aviso legal original em inglês](/pt-br/events/hackathon/DISCLAMER).
 
 ## Proteção de conteúdo confidencial e inscrições {#protecting-confidential-content-and-submissions}
 

@@ -37,7 +37,7 @@ Boas-vindas, Recruit. Esta missão fornecerá informações fundamentais para en
 Antes de criar seu primeiro agente no **harness padrão**, você explorará conhecimento, ferramentas, tópicos e instruções. Você aprenderá como esses componentes trabalham juntos por meio da orquestração clássica ou generativa. Outros harnesses do Copilot Studio organizam seus recursos de maneira diferente.
 
 > [!IMPORTANT] Esta missão usa a experiência clássica do Copilot Studio
-> O Microsoft Copilot Studio está disponibilizando uma nova experiência de criação. Os conceitos desta missão continuam válidos, mas as capturas de tela e os caminhos de navegação do curso usam a **experiência clássica**. Se as missões seguintes parecerem diferentes na sua tela, desative **New Experience** no canto superior direito para acompanhar.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -66,7 +66,7 @@ Esta missão ensina o **harness padrão**. Os quatro blocos de construção abai
 Os aplicativos criados na nova experiência de aplicativos são executados no **Copilot Managed Runtime (versão prévia)**. Eles não são o **canal App** dos agentes nem os **aplicativos de tela** e **aplicativos baseados em modelo** do Power Apps, e não usam as etapas de criação de agentes deste curso.
 
 > [!NOTE] Orientação, não pré-requisitos extras
-> Você não precisa de acesso à criação de aplicativos nem ao Customer Conversation para concluir este curso. O harness padrão continua com suporte. Use o [caminho Recruit com o harness Microsoft Copilot (em inglês)](/recruit-nextgen/) se preferir sua abordagem prática de criação de agentes.
+> Você não precisa de acesso à criação de aplicativos nem ao Customer Conversation para concluir este curso. O harness padrão continua com suporte. Use o [caminho Recruit com o harness Microsoft Copilot](/pt-br/recruit-nextgen/) se preferir sua abordagem prática de criação de agentes.
 
 Veja a [visão geral do Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio), a [comparação de harnesses](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview) e a [visão geral dos aplicativos](https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview).
 

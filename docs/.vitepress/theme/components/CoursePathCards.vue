@@ -26,12 +26,12 @@ const group = computed(() =>
       :href="link(path.home)"
     >
       <span v-if="path.tag" class="course-path-card__tag">{{ t(path.tag) }}</span>
-      <span class="course-path-card__name">{{ path.label }}</span>
+      <span class="course-path-card__name">{{ t(path.label) }}</span>
       <span class="course-path-card__description">{{ t(path.description) }}</span>
       <ul class="course-path-card__highlights">
         <li v-for="highlight in path.highlights" :key="highlight">{{ t(highlight) }}</li>
       </ul>
-      <span class="course-path-card__cta">{{ t("Start this path") }}{{ isPortuguese && path.root === '/operative-nextgen/' ? ' (em inglês)' : '' }} →</span>
+      <span class="course-path-card__cta">{{ t("Start this path") }} →</span>
     </a>
   </div>
 </template>
@@ -62,6 +62,21 @@ const group = computed(() =>
   border-color: var(--vp-c-brand-1);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.course-path-card:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-path-card {
+    transition: none;
+  }
+
+  .course-path-card:hover {
+    transform: none;
+  }
 }
 
 .course-path-card__tag {

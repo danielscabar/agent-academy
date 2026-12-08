@@ -40,7 +40,7 @@ Sua tarefa, se decidir aceitá-la, é a **Operation Echo**, uma missão essencia
 *Ouvir, analisar, adaptar* — esse é o lema do Operative ao processar a inteligência dos usuários.
 
 > [!NOTE]
-> Se sua tela do Copilot Studio estiver diferente das capturas desta lição, desative **New Experience** (nova experiência) no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
@@ -123,7 +123,7 @@ Como o recurso vem ativado por padrão, os criadores devem saber como gerenciá-
 
 ## 📇 Colete feedback por Adaptive Cards — abordagem personalizada {#collecting-feedback-via-adaptive-cards-custom-approach}
 
-Uma alternativa ao recurso integrado é criar uma solicitação personalizada de feedback usando um Adaptive Card. Abordamos Adaptive Cards anteriormente em [Recruit (em inglês)](/recruit/10-add-event-triggers/). Como lembrete: Adaptive Cards são basicamente painéis de interface definidos em JSON que você pode incorporar à conversa de um agente para coletar entradas ou exibir informações. Neste contexto, você projeta um cartão que pede feedback — por exemplo, `"Avalie esta resposta"` com um **elemento Input.ChoiceSet** que exibe uma lista suspensa ou botões de opção com valores de feedback para o usuário selecionar; a resposta volta ao agente como dados estruturados.
+Uma alternativa ao recurso integrado é criar uma solicitação personalizada de feedback usando um Adaptive Card. Abordamos Adaptive Cards anteriormente em [Recruit](/pt-br/recruit/10-add-event-triggers/). Como lembrete: Adaptive Cards são basicamente painéis de interface definidos em JSON que você pode incorporar à conversa de um agente para coletar entradas ou exibir informações. Neste contexto, você projeta um cartão que pede feedback — por exemplo, `"Avalie esta resposta"` com um **elemento Input.ChoiceSet** que exibe uma lista suspensa ou botões de opção com valores de feedback para o usuário selecionar; a resposta volta ao agente como dados estruturados.
 
 Diferentemente das reações integradas, esse método exige que o desenvolvedor ou criador configure os tópicos do agente para inserir o cartão e lidar com as respostas. O Copilot Studio permite adicionar um Adaptive Card nos seguintes nós de um tópico:
 
@@ -738,10 +738,10 @@ Não repetiremos a orientação de publicação aqui, pois você já dominou ess
 - Comece a coletar feedback
 - Itere
 
-Se precisar revisar, visite novamente o [módulo de publicação de Recruit (em inglês)](/recruit/11-publish-your-agent/) e volte para terminar com êxito.
+Se precisar revisar, visite novamente o [módulo de publicação de Recruit](/pt-br/recruit/11-publish-your-agent/) e volte para terminar com êxito.
 
 > [!IMPORTANT]
-> Se estiver usando uma licença de avaliação, a publicação fica desabilitada por padrão. Siga a [etapa 4 da configuração do curso Recruit (em inglês)](/recruit/00-course-setup/#step-4-enable-ability-to-publish-with-the-copilot-studio-trial) para habilitá-la. Não é necessário publicar para obter um selo por este laboratório.
+> Se estiver usando uma licença de avaliação, a publicação fica desabilitada por padrão. Siga a [etapa 4 da configuração do curso Recruit](/pt-br/recruit/00-course-setup/#step-4-enable-ability-to-publish-with-the-copilot-studio-trial) para habilitá-la. Não é necessário publicar para obter um selo por este laboratório.
 
 ## 🏁 Etapa final: implante e conquiste seu selo {#final-step-deploy-earn-your-badge}
 

@@ -47,6 +47,8 @@ jobs:
               run: npm ci # or pnpm install / yarn install / bun install
             - name: Build with VitePress
               run: npm run docs:build # or pnpm docs:build / yarn docs:build / bun run docs:build
+            - name: Verify Portuguese Pages output
+              run: node --test scripts/localization-built.test.mjs
             - name: Upload artifact
               uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
               with:

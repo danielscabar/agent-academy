@@ -43,7 +43,7 @@ Enquanto você prepara o agente da central de suporte Contoso IT, surge outra ne
 Nesta missão, você fará uma pausa na criação da central de suporte principal para implantar o modelo **Safe Travels**. Você verá como um agente pré-criado pode atender rapidamente a uma nova necessidade, mantendo cada agente focado em uma responsabilidade clara.
 
 > [!IMPORTANT] Esta missão usa a experiência clássica do Copilot Studio
-> Se sua tela do Copilot Studio estiver diferente das capturas desta missão, desative **New Experience** no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 

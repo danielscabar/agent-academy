@@ -22,7 +22,6 @@ import WorkshopSchedule from "./components/WorkshopSchedule.vue";
 import HackathonPrizes from "./components/HackathonPrizes.vue";
 import CoursePathSwitcher from "./components/CoursePathSwitcher.vue";
 import CoursePathCards from "./components/CoursePathCards.vue";
-import LanguageSwitcher from "./components/LanguageSwitcher.vue";
 
 export default {
   extends: DefaultTheme,
@@ -30,7 +29,6 @@ export default {
     return h(DefaultTheme.Layout, null, {
       "doc-before": () => h(CoursePathSwitcher),
       "doc-footer-before": () => h(PageDates),
-      "nav-bar-content-after": () => h(LanguageSwitcher),
     });
   },
   enhanceApp({ app }) {

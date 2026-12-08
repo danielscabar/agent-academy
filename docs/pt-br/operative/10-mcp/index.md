@@ -33,7 +33,7 @@ Boas-vindas, Operative. Suas missões anteriores mostraram o poder dos prompts. 
 Sua tarefa, se decidir aceitá-la, é a **Operation MCP Rendezvous**. Nesta operação, você conectará seu agente a servidores MCP externos para ampliar seus recursos, permitindo que ele organize reuniões de preparação para entrevistas.
 
 > [!NOTE]
-> Se sua tela do Copilot Studio estiver diferente das capturas desta lição, desative **New Experience** (nova experiência) no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 

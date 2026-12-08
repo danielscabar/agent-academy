@@ -40,7 +40,7 @@ Boas-vindas de volta, Recruit. Seu agente já pode conversar com usuários e for
 Ao final, você terá criado uma automação de solicitação de dispositivo de ponta a ponta que captura entradas por um Adaptive Card, recupera dados do SharePoint, envia notificações aos gerentes por e-mail e fornece feedback integrado ao usuário — tudo orquestrado pelo agente por meio de automação inteligente de workflows.
 
 > [!IMPORTANT] Esta missão usa a experiência clássica do Copilot Studio
-> Se sua tela do Copilot Studio estiver diferente das capturas desta missão, desative **New Experience** no canto superior direito para voltar à **experiência clássica** usada aqui.
+> As capturas de tela desta missão mostram o **harness padrão** do Copilot Studio. Se a interface estiver diferente, confira qual harness o agente usa e consulte o [guia para acessar agentes no harness padrão](https://learn.microsoft.com/pt-br/microsoft-copilot-studio/agents-experience/switch-experiences).
 
 ## 🔎 Objetivos {#objectives}
 
